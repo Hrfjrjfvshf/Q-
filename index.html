@@ -419,7 +419,8 @@ textarea.field{min-height:130px;resize:vertical}
 <style>
 .tsor{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;margin:12px 0}
 .tsor::before,.tsor::after{content:"";flex:1;height:1px;background:var(--line)}
-#gbtn>div{width:100%!important}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.gbtn:active{transform:scale(.97)}
 </style>
 <!-- بوابة المجرّبين -->
 <div class="modal hidden" id="tsModal"><div class="box" id="tsBox">
@@ -431,7 +432,7 @@ textarea.field{min-height:130px;resize:vertical}
   </div>
   <div id="tsForm" class="hidden" style="text-align:right">
     <div style="text-align:center"><h3 style="margin:0 0 4px">طلب انضمام للمجرّبين</h3><p>سجّل عشان يشوفك المطوّر ويقبلك</p></div>
-    <div id="gbtn" style="display:flex;justify-content:center;margin-bottom:6px"></div>
+    <button class="gbtn" id="gBtn" type="button"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.2z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.6-3.9-12.4-9.1H4.3v5.7C7.9 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 27.2c-.5-1.3-.7-2.8-.7-4.2s.3-2.9.7-4.2v-5.7H4.3C2.8 16.1 2 19 2 23s.8 6.9 2.3 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.1 30 2 24 2 15.4 2 7.9 6.9 4.3 14.1l7.3 5.7C13.4 14.6 18.2 10.8 24 10.8z"/></svg><span>المتابعة مع Google</span></button>
     <div id="gwait" class="hint hidden" style="text-align:center">يفتح تسجيل قوقل...</div>
     <div class="tsor"><span>أو سجّل يدويًا</span></div>
     <input class="field" id="tsName" maxlength="40" placeholder="اسمك (عشان المطوّر يقبلك) *">
@@ -444,6 +445,12 @@ textarea.field{min-height:130px;resize:vertical}
     <h3>جاري المراجعة</h3>
     <p>إن شاء الله يتم قبول حسابك وتقدر تلعب اللعبة. بنتواصل معك.</p>
     <div class="row"><button class="btn" id="tsClose">تمام</button></div>
+  </div>
+  <div id="tsStat" class="hidden">
+    <div id="tsStatIc" style="font-size:50px"></div>
+    <h3 id="tsStatH"></h3>
+    <p id="tsStatP"></p>
+    <div class="row" id="tsStatRow"></div>
   </div>
 </div></div>
 <!-- عارض الصور -->
@@ -525,8 +532,28 @@ document.addEventListener("click",function(e){
 /* ===== بوابة المجرّبين (معرض المشاكل) ===== */
 var GCID="886241004308-mnhcp7oo6cf7el4fee6kjd75peffju1s.apps.googleusercontent.com";
 var gInited=false, tsSending=false;
+var GAME2_URL="https://trkyalshmry727-hue.github.io/ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt/";
+function showStat(ic,h,p,buttons){
+  ["#tsAsk","#tsForm","#tsDone"].forEach(function(s){ $(s).classList.add("hidden") });
+  $("#tsStatIc").textContent=ic; $("#tsStatH").textContent=h; $("#tsStatP").textContent=p;
+  var r=$("#tsStatRow"); r.innerHTML=""; buttons.forEach(function(b){ r.appendChild(b) });
+  $("#tsStat").classList.remove("hidden"); $("#tsModal").classList.remove("hidden");
+}
+function tsCloseBtn(txt){ var b=document.createElement("button"); b.className="btn ghost"; b.textContent=txt||"تمام"; b.onclick=closeTester; return b; }
+function tsPlayBtn(){ var b=document.createElement("button"); b.className="btn"; b.textContent="العب الآن \u25B8"; b.onclick=function(){ location.href=GAME2_URL }; return b; }
 function openTester(){
-  $("#tsAsk").classList.remove("hidden"); $("#tsForm").classList.add("hidden"); $("#tsDone").classList.add("hidden");
+  if(localStorage.getItem("rpmx_tester_applied")==="1"){
+    if(localStorage.getItem("rpmx_tester_ok")==="1"){ showStat("\uD83C\uDF89","تم قبولك!","مبروك، صرت من مجرّبين اللعبة. استمتع!",[tsCloseBtn("إغلاق"),tsPlayBtn()]); return; }
+    showStat("\u23F3","جاري المراجعة","نتحقق من حالة طلبك...",[tsCloseBtn()]);
+    backend.mine().then(function(a){
+      var accepted=a.filter(function(m){ return m.kind==="t" }).some(function(m){ return Object.keys(m.replies||{}).length>0 });
+      if(accepted){ try{ localStorage.setItem("rpmx_tester_ok","1") }catch(e){}
+        showStat("\uD83C\uDF89","تم قبولك!","مبروك، صرت من مجرّبين اللعبة. استمتع!",[tsCloseBtn("إغلاق"),tsPlayBtn()]); }
+      else showStat("\u23F3","جاري المراجعة","طلبك وصل والمطوّر يراجعه. إن شاء الله يتم قبولك قريب.",[tsCloseBtn()]);
+    }).catch(function(){ showStat("\u23F3","جاري المراجعة","طلبك وصل والمطوّر يراجعه.",[tsCloseBtn()]) });
+    return;
+  }
+  $("#tsAsk").classList.remove("hidden"); $("#tsForm").classList.add("hidden"); $("#tsDone").classList.add("hidden"); $("#tsStat").classList.add("hidden");
   $("#tsModal").classList.remove("hidden");
 }
 function closeTester(){ $("#tsModal").classList.add("hidden") }
@@ -535,20 +562,29 @@ $("#tsClose").onclick=closeTester;
 $("#tsModal").onclick=function(e){ if(e.target.id==="tsModal") closeTester() };
 $("#tsBack").onclick=function(){ $("#tsForm").classList.add("hidden"); $("#tsAsk").classList.remove("hidden") };
 $("#tsYes").onclick=function(){ $("#tsAsk").classList.add("hidden"); $("#tsForm").classList.remove("hidden"); initGoogle(); };
+$("#gBtn").onclick=function(){
+  if(!tokenClient){ initGoogle(); toast("جاري تجهيز قوقل، اضغط مرة ثانية بعد ثانية",1); return; }
+  $("#gwait").classList.remove("hidden"); tokenClient.requestAccessToken();
+};
 function jwt(t){ try{ var p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"); return JSON.parse(decodeURIComponent(escape(atob(p)))) }catch(e){ return {} } }
-function initGoogle(){
-  if(gInited) return;
-  function tryInit(){
-    if(!(window.google&&google.accounts&&google.accounts.id)){ return false }
-    google.accounts.id.initialize({client_id:GCID, callback:onGoogle, ux_mode:"popup"});
-    google.accounts.id.renderButton($("#gbtn"),{theme:"filled_blue",size:"large",text:"continue_with",shape:"pill",locale:"ar"});
-    gInited=true; return true;
-  }
-  if(!tryInit()){ var n=0, iv=setInterval(function(){ if(tryInit()||++n>40) clearInterval(iv) },150) }
+var tokenClient=null;
+function mkClient(){
+  if(tokenClient||!(window.google&&google.accounts&&google.accounts.oauth2)) return;
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:GCID, scope:"openid email profile",
+    callback:function(resp){
+      if(!resp||!resp.access_token){ $("#gwait").classList.add("hidden"); return; }
+      fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+resp.access_token}})
+        .then(function(r){ return r.json() })
+        .then(function(info){ submitTester(info.name||"", info.email||"", "", "", "قوقل") })
+        .catch(function(){ toast("ما قدرت أكمّل مع قوقل، جرّب مرة ثانية",1) })
+        .then(function(){ $("#gwait").classList.add("hidden") });
+    }
+  });
 }
-function onGoogle(resp){
-  var p=jwt(resp.credential||"");
-  submitTester(p.name||"", p.email||"", "", "", "قوقل");
+function initGoogle(){
+  mkClient();
+  if(!tokenClient){ var n=0, iv=setInterval(function(){ mkClient(); if(tokenClient||++n>50) clearInterval(iv) },150) }
 }
 function submitTester(name,email,contact,msg,via){
   if(tsSending) return; tsSending=true;
@@ -559,7 +595,8 @@ function submitTester(name,email,contact,msg,via){
   lines.push("عبر: "+via);
   var m={sid:newId(),uid:UID,kind:"t",name:(name||"مجرّب").slice(0,40),text:lines.join("\n"),imgs:[],t:Date.now()};
   backend.send(m).then(function(){ return rememberMine(m) }).then(function(){
-    $("#tsForm").classList.add("hidden"); $("#tsAsk").classList.add("hidden"); $("#tsDone").classList.remove("hidden");
+    try{ localStorage.setItem("rpmx_tester_applied","1") }catch(e){}
+    $("#tsForm").classList.add("hidden"); $("#tsAsk").classList.add("hidden"); $("#tsStat").classList.add("hidden"); $("#tsDone").classList.remove("hidden");
   }).catch(function(){ toast("صار خطأ، جرّب مرة ثانية",1) }).then(function(){ tsSending=false });
 }
 $("#tsSend").onclick=function(){
@@ -799,7 +836,10 @@ function sha(t){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(
 function openInbox(){
   $("#compose").classList.add("hidden"); $("#sent").classList.add("hidden"); $("#mine").classList.add("hidden"); $("#inbox").classList.remove("hidden");
   $("#inboxBtn").classList.remove("ghost"); $("#sendBtn").classList.add("ghost");
-  $("#localNote").classList.toggle("hidden",MODE==="db"); loadList();
+  $("#localNote").classList.toggle("hidden",MODE==="db");
+  FILTER=(KIND==="p"||KIND==="q")?KIND:"s";
+  $$("#chips .chip").forEach(function(x){ x.classList.toggle("on", x.dataset.f===FILTER) });
+  loadList();
 }
 function askCode(){
   $("#codeIn").value=""; $("#codeErr").textContent=""; $("#codeModal").classList.remove("hidden");
