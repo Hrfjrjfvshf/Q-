@@ -185,7 +185,7 @@ textarea.field{min-height:130px;resize:vertical}
 .chip{flex:none;padding:6px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--m)}
 .chip.on{background:var(--y);color:#111;border-color:var(--yt)}
 .kt{font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px}
-.kt.s{background:#3a3208;color:var(--yt)}.kt.p{background:#3b0d0d;color:#fca5a5}.kt.q{background:#0c2a4a;color:#93c5fd}.kt.t{background:#06321f;color:#6ee7b7}
+.kt.s{background:#3a3208;color:var(--yt)}.kt.p{background:#3b0d0d;color:#fca5a5}.kt.q{background:#0c2a4a;color:#93c5fd}.kt.t{background:#06321f;color:#6ee7b7}.kt.mg{background:#3a1b06;color:#fdba74}
 /* المحفظة */
 .wcard{position:relative;overflow:hidden;border-radius:22px;padding:20px;background:linear-gradient(135deg,#ff8a00,#e52e71);box-shadow:0 10px 30px #e52e7144;margin-bottom:14px}
 .wcard::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff22;left:-50px;top:-60px}
@@ -231,6 +231,19 @@ textarea.field{min-height:130px;resize:vertical}
 #walletApp .wtop a{color:#ffcc00;text-decoration:none;font-weight:700;font-size:15px;min-width:60px}
 #walletApp .wtop span{min-width:60px}
 #walletApp iframe{flex:1;width:100%;border:0;background:#0b0d14}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.vtag{display:inline-block;background:var(--r);color:#fff;font-size:12px;font-weight:800;padding:2px 12px;border-radius:999px}
+.vcard h3{margin:12px 0 16px;font-size:20px;line-height:1.6}
+.vrow{display:flex;gap:12px;margin-bottom:16px}
+.vbtn{flex:1;padding:14px;border-radius:16px;font-weight:800;font-size:17px;border:2px solid var(--line);background:var(--card2);color:var(--t)}
+.vbtn.yes.on{border-color:#16a34a;background:#16a34a;color:#fff}
+.vbtn.no.on{border-color:#dc2626;background:#dc2626;color:#fff}
+.vbtn:active{transform:scale(.97)}
+.vbar{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700;font-size:14px}
+.vbar>span{width:60px;text-align:right}
+.vb{flex:1;height:14px;border-radius:999px;background:var(--card2);overflow:hidden}
+.vb>i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.vbar>b{width:44px;text-align:left;direction:ltr}
 .spin{width:28px;height:28px;border:3px solid #333;border-top-color:var(--yt);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
@@ -376,7 +389,7 @@ textarea.field{min-height:130px;resize:vertical}
       <button class="more" id="refresh">تحديث ↻</button>
     </div>
     <div id="localNote" class="note hidden">الاقتراحات تنحفظ في جوالك هذا تلقائيًا كل ما فتحت الموقع.</div>
-    <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="s">الاقتراحات</button><button class="chip" data-f="p">المشاكل</button><button class="chip" data-f="q">الاستفسارات</button><button class="chip" data-f="t">المجربين</button></div>
+    <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="s">الاقتراحات</button><button class="chip" data-f="p">المشاكل</button><button class="chip" data-f="q">الاستفسارات</button><button class="chip" data-f="t">المجربين</button><button class="chip" data-f="mg">معرض المشاكل</button></div>
     <div id="list"></div>
     <div class="row"><button class="btn ghost" id="lockBtn">قفل الرسايل</button></div>
   </div>
@@ -385,14 +398,35 @@ textarea.field{min-height:130px;resize:vertical}
 <!-- الإعدادات -->
 <section id="p-testers" class="page hidden">
   <h2>المجربين</h2>
-  <div id="tLock">
-    <div class="note">هذي الصفحة للمطوّر بس. اضغط «الرسايل» وادخل الرمز عشان تشوف المجرّبين وتقبلهم.</div>
-    <button class="btn" id="tUnlock" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:6px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>الرسايل</button>
+  <div style="text-align:left;margin-bottom:10px"><button class="more" id="tUnlock">🔒 دخول المطوّر</button></div>
+  <div id="tLocked" class="hidden">
+    <div class="note">ما تقدر تدخل هذا الروم إلا إذا قبلناك إنك تجرب لعبة «معرض المشاكل».</div>
+    <p class="hint">للتسجيل: افتح «الألعاب» ← معرض المشاكل ← العب الآن.</p>
   </div>
-  <div id="tWrap" class="hidden">
+  <div id="tFeed" class="hidden">
+    <div class="note">هذا روم «معرض المشاكل» — بلّغنا عن مشاكلها واقتراحاتها واستفساراتها من هنا بس.</div>
+    <div class="chips" id="mgKind"><button class="chip on" data-mk="p">مشكلة</button><button class="chip" data-mk="s">اقتراح</button><button class="chip" data-mk="q">استفسار</button></div>
+    <textarea class="field" id="mgText" maxlength="1000" placeholder="اكتب هنا..."></textarea>
+    <div class="attach" id="mgThumbs" style="margin-top:8px"><button class="addimg" id="mgAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>صورة</button></div>
+    <input type="file" id="mgFile" accept="image/*" multiple class="hidden">
+    <button class="btn" id="mgSend" style="width:100%;margin-top:10px">إرسال</button>
+    <div id="mgMine" style="margin-top:16px"></div>
+  </div>
+  <div id="tDev" class="hidden">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="hint" id="tCount"></div><button class="more" id="tRefresh">تحديث ↻</button></div>
     <div id="tList"></div>
     <button class="btn ghost" id="tLock2" style="width:100%;margin-top:10px">قفل</button>
+  </div>
+</section>
+
+<section id="p-vote" class="page hidden">
+  <h2>التصويت</h2>
+  <div class="vcard">
+    <div class="vtag">تصويت</div>
+    <h3 id="vq">تبون سيارة راف فور (RAV4) 2025؟</h3>
+    <div class="vrow"><button class="vbtn yes" id="vYes">✅ نعم</button><button class="vbtn no" id="vNo">❌ لا</button></div>
+    <div class="vbars" id="vBars"></div>
+    <div class="hint" id="vTot" style="text-align:center;margin-top:8px"></div>
   </div>
 </section>
 
@@ -444,6 +478,14 @@ textarea.field{min-height:130px;resize:vertical}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
 .gbtn:active{transform:scale(.97)}
 </style>
+<!-- اختيار اللعبة عند الإرسال -->
+<div class="modal hidden" id="gameModal"><div class="box">
+  <div style="font-size:40px">🎮</div>
+  <h3 id="gmH">هذا لأي لعبة؟</h3>
+  <p id="gmP"></p>
+  <div class="row"><button class="btn" id="gmRpmx">للعبة RPMX</button><button class="btn ghost" id="gmMg">معرض المشاكل</button></div>
+  <button class="btn ghost" id="gmCancel" style="width:100%;margin-top:8px">إلغاء</button>
+</div></div>
 <!-- بوابة المجرّبين -->
 <div class="modal hidden" id="tsModal"><div class="box" id="tsBox">
   <div id="tsAsk">
@@ -456,16 +498,13 @@ textarea.field{min-height:130px;resize:vertical}
     <div style="text-align:center"><h3 style="margin:0 0 4px">طلب انضمام للمجرّبين</h3><p>سجّل عشان يشوفك المطوّر ويقبلك</p></div>
     <button class="gbtn" id="gBtn" type="button"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.2z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.6-3.9-12.4-9.1H4.3v5.7C7.9 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 27.2c-.5-1.3-.7-2.8-.7-4.2s.3-2.9.7-4.2v-5.7H4.3C2.8 16.1 2 19 2 23s.8 6.9 2.3 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.1 30 2 24 2 15.4 2 7.9 6.9 4.3 14.1l7.3 5.7C13.4 14.6 18.2 10.8 24 10.8z"/></svg><span>المتابعة مع Google</span></button>
     <div id="gwait" class="hint hidden" style="text-align:center">يفتح تسجيل قوقل...</div>
-    <div class="tsor"><span>أو سجّل يدويًا</span></div>
-    <input class="field" id="tsName" maxlength="40" placeholder="اسمك (عشان المطوّر يقبلك) *">
-    <input class="field" id="tsContact" maxlength="60" placeholder="وسيلة تواصل (اختياري): رقم أو حساب" style="margin-top:8px">
-    <textarea class="field" id="tsMsg" maxlength="400" placeholder="ليش تبي تجرّب اللعبة؟ (اختياري)" style="margin-top:8px;min-height:70px"></textarea>
-    <div class="row"><button class="btn ghost" id="tsBack">رجوع</button><button class="btn" id="tsSend">متابعة</button></div>
+    <div class="note" style="text-align:right;margin-top:12px">⚠️ شرط التجربة: إذا تم قبولك، لازم تبلّغنا بمشاكل لعبة «معرض المشاكل» من روم «المجربين». إذا مرّ يوم من قبولك وأنت تلعب وما بلّغت عن أي مشكلة، تنكنسل تجربتك.</div>
+    <div class="row"><button class="btn ghost" id="tsBack">رجوع</button></div>
   </div>
   <div id="tsDone" class="hidden">
     <div style="font-size:50px">⏳</div>
     <h3>جاري المراجعة</h3>
-    <p>إن شاء الله يتم قبول حسابك وتقدر تلعب اللعبة. بنتواصل معك.</p>
+    <p>طلبك قيد المعالجة. إذا تم قبولك لازم تبلّغنا بمشاكل «معرض المشاكل» من روم «المجربين» خلال يوم من قبولك، وإلا تنكنسل تجربتك.</p>
     <div class="row"><button class="btn" id="tsClose">تمام</button></div>
   </div>
   <div id="tsStat" class="hidden">
@@ -496,6 +535,7 @@ textarea.field{min-height:130px;resize:vertical}
   <button data-go="problems"><span class="dot hidden" id="navDotP"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM11 9h2v5h-2zm0 7h2v2h-2z"/></svg>المشاكل</button>
   <button data-go="ask"><span class="dot hidden" id="navDotQ"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 14v2h2v-2zm1-10a4 4 0 0 0-4 4h2a2 2 0 1 1 3 1.7c-1.2.7-2 1.6-2 3.3h2c0-1 .4-1.4 1.1-1.9A4 4 0 0 0 12 6z"/></svg>الاستفسار</button>
   <button data-go="testers"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h8v-3c0-1 .4-1.9 1-2.6-.3 0-.6-.4-1-.4zm8 0c-.3 0-.7 0-1 .1 1 .7 1.6 1.6 1.6 2.9v3H24v-3c0-2.7-5.3-4-8-4z"/></svg>المجربين</button>
+  <button data-go="vote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v6h2v-6zm4-4h-2v10h2V7zm4 7h-2v3h2v-3zM4 20h16v2H4z"/></svg>التصويت</button>
   <button data-go="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>الإعدادات</button>
 </nav>
 
@@ -513,7 +553,7 @@ var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll
 DB_URL = (DB_URL||"").trim().replace(/\/+$/,"");
 
 /* ===== التنقل ===== */
-var PAGES = ["home","games","apps","leaks","news","suggest","testers","settings"];
+var PAGES = ["home","games","apps","leaks","news","suggest","testers","vote","settings"];
 var NEWS_ID="cars10-2026-11-26";
 var KIND="s";
 var KT={
@@ -540,6 +580,7 @@ function show(p){
   $$(".nav button").forEach(function(b){ b.classList.toggle("on", b.dataset.go===navKey) });
   if(p==="testers"){ openTesters(); }
   if(p==="settings" && typeof drawMe==="function") drawMe();
+  if(p==="vote" && typeof loadVotes==="function"){ drawVote(); loadVotes(); }
   var onb=document.querySelector(".nav button.on"); if(onb&&onb.scrollIntoView) try{ onb.scrollIntoView({block:"nearest",inline:"center"}) }catch(e){}
   try{ if(p==="news") localStorage.setItem("rpmx_news",NEWS_ID); var nd=$("#navDotN"); if(nd) nd.classList.toggle("hidden",localStorage.getItem("rpmx_news")===NEWS_ID) }catch(e){}
   if(p==="suggest" && !$("#sent").classList.contains("hidden") && typeof showCompose==="function") showCompose();
@@ -577,7 +618,7 @@ function openTester(){
       if(acc){ try{ localStorage.setItem("rpmx_tester_ok","1"); localStorage.removeItem("rpmx_tester_rej") }catch(e){} updateTesterCard();
         showStat("\uD83C\uDF89","تم قبولك!","مبروك، صرت من مجرّبين اللعبة. استمتع!",[tsCloseBtn("إغلاق"),tsPlayBtn()]); }
       else if(rej){ try{ localStorage.setItem("rpmx_tester_rej","1") }catch(e){} showStat("\uD83D\uDE4F","ما تم قبولك","نعتذر منك، ما تم قبولك كمجرّب هالمرة.",[tsCloseBtn()]); }
-      else showStat("\u23F3","جاري المراجعة","طلبك وصل والمطوّر يراجعه. إن شاء الله يتم قبولك قريب.",[tsCloseBtn()]);
+      else showStat("\u23F3","قيد المعالجة","طلبك وصل والمطوّر يراجعه. تذكّر: بعد القبول لازم تبلّغنا بمشاكل معرض المشاكل من روم «المجربين» خلال يوم.",[tsCloseBtn()]);
     }).catch(function(){ showStat("\u23F3","جاري المراجعة","طلبك وصل والمطوّر يراجعه.",[tsCloseBtn()]) });
     return;
   }
@@ -629,11 +670,7 @@ function submitTester(name,email,contact,msg,via){
     $("#tsForm").classList.add("hidden"); $("#tsAsk").classList.add("hidden"); $("#tsStat").classList.add("hidden"); $("#tsDone").classList.remove("hidden");
   }).catch(function(){ toast("صار خطأ، جرّب مرة ثانية",1) }).then(function(){ tsSending=false });
 }
-$("#tsSend").onclick=function(){
-  var name=$("#tsName").value.trim();
-  if(!name){ toast("اكتب اسمك أول",1); $("#tsName").focus(); return; }
-  submitTester(name, "", $("#tsContact").value.trim(), $("#tsMsg").value.trim(), "يدوي");
-};
+/* التسجيل اليدوي أُزيل — تجربة معرض المشاكل بقوقل فقط */
 
 /* ===== تحديث بطاقة معرض المشاكل ===== */
 function updateTesterCard(){
@@ -683,10 +720,52 @@ function loadTesters(){
   }).catch(function(){ L.innerHTML='<div class="empty">ما قدرت أجيب القائمة، تأكد من النت</div>' });
 }
 function openTesters(){
-  var ok=sessionStorage.getItem("rpmx_ok")==="1";
-  $("#tLock").classList.toggle("hidden",ok); $("#tWrap").classList.toggle("hidden",!ok);
-  if(ok) loadTesters();
+  var dev=sessionStorage.getItem("rpmx_ok")==="1";
+  var tester=localStorage.getItem("rpmx_tester_ok")==="1";
+  $("#tDev").classList.toggle("hidden",!dev);
+  $("#tFeed").classList.toggle("hidden",dev||!tester);
+  $("#tLocked").classList.toggle("hidden",dev||tester);
+  if(dev) loadTesters(); else if(tester) loadMgMine();
 }
+/* === تبليغات معرض المشاكل (للمجرّب المقبول) === */
+var mgSub="p", mgPics=[];
+$$("#mgKind .chip").forEach(function(b){ b.onclick=function(){ mgSub=b.dataset.mk; $$("#mgKind .chip").forEach(function(x){ x.classList.toggle("on",x===b) }); } });
+function drawMgThumbs(){
+  $$("#mgThumbs .thumb").forEach(function(x){ x.remove() });
+  mgPics.forEach(function(src,i){ var d=document.createElement("div"); d.className="thumb"; d.innerHTML='<img alt=""><button aria-label="حذف">×</button>'; d.querySelector("img").src=src;
+    d.querySelector("button").onclick=function(){ mgPics.splice(i,1); drawMgThumbs() }; $("#mgThumbs").insertBefore(d,$("#mgAdd")); });
+  $("#mgAdd").classList.toggle("hidden",mgPics.length>=4);
+}
+$("#mgAdd").onclick=function(){ $("#mgFile").click() };
+$("#mgFile").onchange=function(){ var fs=Array.prototype.slice.call(this.files).slice(0,4-mgPics.length); this.value="";
+  Promise.all(fs.map(shrink)).then(function(a){ mgPics=mgPics.concat(a); drawMgThumbs() }).catch(function(){ toast("ما قدرت أفتح الصورة",1) }); };
+var mgSending=false;
+function doMgSend(){
+  var text=$("#mgText").value.trim();
+  if(!text && !mgPics.length){ toast("اكتب أول",1); return; }
+  if(mgSending) return; mgSending=true; var btn=$("#mgSend"); btn.style.opacity=.6;
+  var me=null; try{ me=JSON.parse(localStorage.getItem("rpmx_me")||"null") }catch(e){}
+  var lines=[]; if(me&&me.email) lines.push("📧 "+me.email);
+  lines.push("["+({p:"مشكلة",s:"اقتراح",q:"استفسار"}[mgSub])+"] "+text);
+  var m={sid:newId(),uid:UID,kind:"mg",sub:mgSub,name:(me&&me.name)||"مجرّب",text:lines.join("\n"),imgs:mgPics.slice(),t:Date.now()};
+  backend.send(m).then(function(){ return rememberMine(m) }).then(function(){
+    $("#mgText").value=""; mgPics=[]; drawMgThumbs(); toast("وصل، شكراً لك"); loadMgMine();
+  }).catch(function(){ toast("صار خطأ، جرّب ثانية",1) }).then(function(){ mgSending=false; btn.style.opacity=1 });
+}
+$("#mgSend").onclick=function(){
+  if(!$("#mgText").value.trim() && !mgPics.length){ toast("اكتب أول",1); return; }
+  chooseGame("mg","بلاغ", doMgSend);
+};
+function loadMgMine(){
+  var L=$("#mgMine"); if(!L) return; L.innerHTML="";
+  backend.mine().then(function(a){
+    a=a.filter(function(m){ return m.kind==="mg" }).sort(function(x,y){ return (y.t||0)-(x.t||0) });
+    if(!a.length){ return; }
+    var h=document.createElement("h2"); h.textContent="بلاغاتك"; L.appendChild(h);
+    a.forEach(function(m){ L.appendChild(msgCard(m,false)) });
+  }).catch(function(){});
+}
+
 $("#tUnlock").onclick=function(){ if(sessionStorage.getItem("rpmx_ok")==="1"){ openTesters(); return; } afterUnlock=openTesters; askCode(); };
 $("#tRefresh").onclick=loadTesters;
 $("#tLock2").onclick=function(){ sessionStorage.removeItem("rpmx_ok"); openTesters(); toast("تم القفل") };
@@ -703,6 +782,33 @@ function drawMe(){
 }
 if($("#meGBtn")) $("#meGBtn").onclick=function(){ googleSignIn(function(info){ if(info&&info.email){ try{ localStorage.setItem("rpmx_me",JSON.stringify({name:info.name||"",email:info.email})) }catch(e){} drawMe(); toast("تم تسجيل الدخول"); } else toast("ما تمّ التسجيل، جرّب ثانية",1); }); };
 drawMe();
+
+/* ===== التصويت ===== */
+var POLL="rafor2025";
+function myVote(){ try{ return localStorage.getItem("rpmx_vote_"+POLL) }catch(e){ return null } }
+function renderVote(y,n){
+  var tot=y+n, py=tot?Math.round(y*100/tot):0, pn=tot?100-py:0;
+  var B=$("#vBars"); if(!B) return;
+  B.innerHTML='<div class="vbar"><span>✅ نعم</span><div class="vb"><i style="width:'+py+'%;background:#16a34a"></i></div><b>'+py+'%</b></div>'+
+              '<div class="vbar"><span>❌ لا</span><div class="vb"><i style="width:'+pn+'%;background:#dc2626"></i></div><b>'+pn+'%</b></div>';
+  $("#vTot").textContent="عدد المصوّتين: "+tot;
+}
+function drawVote(){ var mv=myVote(); if($("#vYes")) $("#vYes").classList.toggle("on",mv==="y"); if($("#vNo")) $("#vNo").classList.toggle("on",mv==="n"); }
+function tallyVotes(map){ var y=0,n=0; Object.keys(map||{}).forEach(function(u){ if(map[u]==="y")y++; else if(map[u]==="n")n++; }); renderVote(y,n); }
+function loadVotes(){
+  if(MODE==="db"){ fb("votes/"+POLL+".json").then(function(o){ tallyVotes(o||{}) }).catch(function(){ var m={}; var mv=myVote(); if(mv)m[UID]=mv; tallyVotes(m) }); return; }
+  npoll(TOPIC+"_vote").then(function(ev){ var map={}; ev.forEach(function(e){ if(e&&e.poll===POLL&&e.uid) map[e.uid]=e.v }); var mv=myVote(); if(mv) map[UID]=mv; tallyVotes(map); })
+    .catch(function(){ var m={}; var mv=myVote(); if(mv)m[UID]=mv; tallyVotes(m) });
+}
+function castVote(v){
+  var prev=myVote(); if(prev===v) return;
+  try{ localStorage.setItem("rpmx_vote_"+POLL,v) }catch(e){}
+  drawVote();
+  if(MODE==="db"){ fb("votes/"+POLL+"/"+UID+".json",{method:"PUT",body:JSON.stringify(v)}).then(loadVotes).catch(loadVotes); }
+  else { npost(TOPIC+"_vote",{k:"vote",poll:POLL,uid:UID,v:v}).then(loadVotes).catch(loadVotes); }
+}
+if($("#vYes")) $("#vYes").onclick=function(){ castVote("y") };
+if($("#vNo")) $("#vNo").onclick=function(){ castVote("n") };
 
 /* ===== التسريبات ===== */
 (function(){
@@ -907,14 +1013,13 @@ $("#file").onchange=function(){
     .catch(function(){ toast("ما قدرت أفتح الصورة",1) });
 };
 var sending=false;
-$("#sendBtn").onclick=function(){
-  if($("#compose").classList.contains("hidden")){ showCompose(); return; }
+var KINDLBL={s:"اقتراح",p:"مشكلة",q:"استفسار"};
+function doSend(){
   var text=$("#sText").value.trim();
-  if(!text && !pics.length){ toast(KT[KIND].empty,1); $("#sText").focus(); return; }
   var last=+localStorage.getItem("rpmx_last")||0;
-  if(Date.now()-last<30000){ toast("انتظر شوي قبل ترسل اقتراح ثاني",1); return; }
-  if(sending) return; sending=true; this.style.opacity=.6;
-  var me=this, lbl=this.lastChild.textContent; this.lastChild.textContent=" يرسل...";
+  if(Date.now()-last<30000){ toast("انتظر شوي قبل ترسل مرة ثانية",1); return; }
+  if(sending) return; sending=true;
+  var btn=$("#sendBtn"), lbl=btn.lastChild.textContent; btn.style.opacity=.6; btn.lastChild.textContent=" يرسل...";
   var m={sid:newId(),uid:UID,kind:KIND,name:$("#sName").value.trim().slice(0,40),text:text.slice(0,1500),imgs:pics.slice(),t:Date.now()};
   backend.send(m).then(function(){ return rememberMine(m) })
     .then(function(){
@@ -923,8 +1028,32 @@ $("#sendBtn").onclick=function(){
       $("#compose").classList.add("hidden"); $("#mine").classList.add("hidden"); $("#sent").classList.remove("hidden");
     })
     .catch(function(){ toast("صار خطأ، جرّب مرة ثانية",1) })
-    .then(function(){ sending=false; me.style.opacity=1; me.lastChild.textContent=lbl });
+    .then(function(){ sending=false; btn.style.opacity=1; btn.lastChild.textContent=lbl });
+}
+$("#sendBtn").onclick=function(){
+  if($("#compose").classList.contains("hidden")){ showCompose(); return; }
+  var text=$("#sText").value.trim();
+  if(!text && !pics.length){ toast(KT[KIND].empty,1); $("#sText").focus(); return; }
+  chooseGame("rpmx", KINDLBL[KIND]||"رسالة", doSend);
 };
+/* نافذة اختيار اللعبة */
+var _gmRoom=null, _gmCorrect=null;
+function chooseGame(room,label,onCorrect){
+  _gmRoom=room; _gmCorrect=onCorrect;
+  $("#gmH").textContent="هذا "+label+" لأي لعبة؟";
+  $("#gmP").textContent="اختر اللعبة اللي يخصها "+label+"ك.";
+  $("#gameModal").classList.remove("hidden");
+}
+function gmPick(choice){
+  $("#gameModal").classList.add("hidden");
+  if(choice===_gmRoom){ if(_gmCorrect) _gmCorrect(); return; }
+  if(_gmRoom==="rpmx") alert("مشاكل واقتراحات واستفسارات لعبة «معرض المشاكل» ترسلها من روم «المجربين»، ولازم تكون مقبول كمجرّب.");
+  else alert("هذا الروم خاص بلعبة «معرض المشاكل». أرسل رسائل RPMX من روم الاقتراحات أو المشاكل أو الاستفسار.");
+}
+$("#gmRpmx").onclick=function(){ gmPick("rpmx") };
+$("#gmMg").onclick=function(){ gmPick("mg") };
+$("#gmCancel").onclick=function(){ $("#gameModal").classList.add("hidden") };
+$("#gameModal").onclick=function(e){ if(e.target.id==="gameModal") $("#gameModal").classList.add("hidden") };
 function showCompose(){ $("#compose").classList.remove("hidden"); $("#sent").classList.add("hidden"); $("#inbox").classList.add("hidden");
   $("#sendBtn").classList.remove("ghost"); $("#inboxBtn").classList.add("ghost"); loadMine(true); }
 $("#another").onclick=showCompose;
@@ -973,10 +1102,10 @@ function repsHtml(box,reps){
 function msgCard(m,dev){
   var d=document.createElement("div"); d.className="msg";
   d.innerHTML='<div class="h"><b></b><span></span></div><p></p><div class="ims"></div><div class="reps"></div>';
-  var isP=m.kind==="p", isQ=m.kind==="q", isT=m.kind==="t";
-  d.querySelector("b").textContent=dev?(m.name||"زائر"):(isP?"مشكلتك":(isQ?"استفسارك":(isT?"طلبك":"اقتراحك")));
+  var isP=m.kind==="p", isQ=m.kind==="q", isT=m.kind==="t", isMg=m.kind==="mg";
+  d.querySelector("b").textContent=dev?(m.name||"زائر"):(isP?"مشكلتك":(isQ?"استفسارك":(isT?"طلبك":(isMg?"بلاغك":"اقتراحك"))));
   var tm=d.querySelector(".h span"); tm.textContent=fmt(m.t);
-  if(dev){ var kt=document.createElement("span"); kt.className="kt "+(isP?"p":(isQ?"q":(isT?"t":"s"))); kt.textContent=isP?"مشكلة":(isQ?"استفسار":(isT?"مجرّب":"اقتراح")); d.querySelector(".h").insertBefore(kt,tm) }
+  if(dev){ var kt=document.createElement("span"); kt.className="kt "+(isP?"p":(isQ?"q":(isT?"t":(isMg?"mg":"s")))); kt.textContent=isP?"مشكلة":(isQ?"استفسار":(isT?"مجرّب":(isMg?"معرض المشاكل":"اقتراح"))); d.querySelector(".h").insertBefore(kt,tm) }
   d.querySelector("p").textContent=m.text||"";
   var imgs=(Array.isArray(m.imgs)?m.imgs:[]).filter(Boolean);
   imgs.forEach(function(src,i){ var im=document.createElement("img"); im.src=src; im.alt=""; im.onclick=function(){ openLB(imgs,i) }; d.querySelector(".ims").appendChild(im) });
@@ -1014,10 +1143,10 @@ function loadList(){
   backend.inbox().then(function(a){
     a.sort(function(x,y){ return (y.t||0)-(x.t||0) });
     L.innerHTML="";
-    var nS=a.filter(function(m){ return (m.kind||"s")==="s" }).length, nP=a.filter(function(m){ return m.kind==="p" }).length, nQ=a.filter(function(m){ return m.kind==="q" }).length, nT=a.filter(function(m){ return m.kind==="t" }).length;
+    var nS=a.filter(function(m){ return (m.kind||"s")==="s" }).length, nP=a.filter(function(m){ return m.kind==="p" }).length, nQ=a.filter(function(m){ return m.kind==="q" }).length, nT=a.filter(function(m){ return m.kind==="t" }).length, nMg=a.filter(function(m){ return m.kind==="mg" }).length;
     if(FILTER!=="all") a=a.filter(function(m){ return (m.kind||"s")===FILTER });
     if(!a.length){ L.innerHTML='<div class="empty">ما فيه رسايل هنا للحين</div>'; return; }
-    var c=document.createElement("div"); c.className="hint"; c.style.marginBottom="8px"; c.textContent="اقتراحات: "+nS+" · مشاكل: "+nP+" · استفسارات: "+nQ+" · مجرّبين: "+nT; L.appendChild(c);
+    var c=document.createElement("div"); c.className="hint"; c.style.marginBottom="8px"; c.textContent="اقتراحات: "+nS+" · مشاكل: "+nP+" · استفسارات: "+nQ+" · مجرّبين: "+nT+" · معرض: "+nMg; L.appendChild(c);
     a.forEach(function(m){
       var d=msgCard(m,true);
       if(!Object.keys(m.replies||{}).length){ var tg=document.createElement("span"); tg.className="newtag"; tg.textContent="بدون رد"; d.querySelector(".h").appendChild(tg) }
@@ -1045,7 +1174,7 @@ function loadList(){
 
 
 /* ===== الإعدادات: المظهر والخلفية ===== */
-var VERSION="1.6.0", VERDATE="١ ديسمبر ٢٠٢٦";
+var VERSION="1.7.0", VERDATE="١ ديسمبر ٢٠٢٦";
 $("#verNo").textContent=VERSION; $("#verDate").textContent="آخر تحديث: "+VERDATE;
 var BGS={
   none:{nm:"الأصلية",css:""},
