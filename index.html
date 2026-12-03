@@ -11,7 +11,7 @@
 /* ====== الإعدادات ======
    رابط قاعدة البيانات (فايربيس) — الصقه بين علامتي التنصيص
    مثال: "https://rpmx-12345-default-rtdb.firebaseio.com"            */
-var DB_URL = "";
+var DB_URL = "https://rpmx-15abc-default-rtdb.firebaseio.com";
 /* رابط اللعبة */
 var GAME_URL = "https://trkyalshmry727-hue.github.io/Zzzzzz/";
 /* رابط تطبيق المحفظة */
@@ -804,7 +804,7 @@ function castVote(v){
   var prev=myVote(); if(prev===v) return;
   try{ localStorage.setItem("rpmx_vote_"+POLL,v) }catch(e){}
   drawVote();
-  if(MODE==="db"){ fb("votes/"+POLL+"/"+UID+".json",{method:"PUT",body:JSON.stringify(v)}).then(loadVotes).catch(loadVotes); }
+  if(MODE==="db"){ fb("votes/"+POLL+"/"+UID,{method:"PUT",body:JSON.stringify(v)}).then(loadVotes).catch(loadVotes); }
   else { npost(TOPIC+"_vote",{k:"vote",poll:POLL,uid:UID,v:v}).then(loadVotes).catch(loadVotes); }
 }
 if($("#vYes")) $("#vYes").onclick=function(){ castVote("y") };
