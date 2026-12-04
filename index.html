@@ -273,8 +273,8 @@ textarea.field{min-height:130px;resize:vertical}
   <div class="sp"></div>
   <span class="pill">تحديث قادم</span>
 </header>
-<div id="drawerBk" class="drawer-bk hidden"></div>
-<aside id="drawer" class="drawer hidden">
+<div id="drawerBk" class="drawer-bk"></div>
+<aside id="drawer" class="drawer">
   <div class="drawer-h">القائمة</div>
   <button data-go="home">🏠 الرئيسية</button>
   <button data-go="talk">💬 السواليف</button>
@@ -312,7 +312,7 @@ textarea.field{min-height:130px;resize:vertical}
 <!-- القائمة الجديدة (نفوز) -->
 <section id="p-nfz" class="page hidden">
   <!-- سلايدر الإعلانات -->
-  <div class="nfz-slider" id="nfzSlider">
+  <div class="nfz-slider anim" id="nfzSlider">
     <div class="nfz-track" id="nfzTrack" dir="ltr">
       <div class="nfz-slide">
         <div class="nfz-banner">
@@ -343,12 +343,12 @@ textarea.field{min-height:130px;resize:vertical}
   <div class="nfz-sec">الألعاب والتطبيقات / 01</div>
   <div class="nfz-title">العب الحين.</div>
   <div class="nfz-subsec">الألعاب</div>
-  <div class="grid">
+  <div class="grid anim">
     <div class="gcard"><span class="badge">جديد</span><img data-icon alt=""><div class="in"><div class="nm">RPMX</div><button class="btn blue" data-play>العب الآن</button></div></div>
     <div class="gcard icon"><span class="badge" style="background:#2563eb">تجريبي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5A2 2 0 0 1 6.4 3h11.2a2 2 0 0 1 1.9 1.5L21 9"/><path d="M3 9h18v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M9 21v-5h6v5"/></svg><div class="in"><div class="nm">معرض المشاكل</div><button class="btn blue" data-tester>العب الآن</button></div></div>
   </div>
   <div class="nfz-subsec">التطبيقات</div>
-  <div class="grid">
+  <div class="grid anim">
     <div class="gcard icon"><span class="badge">جديد</span><div class="riyal">⃁</div><div class="in"><div class="nm">محفظة RPMX</div><button class="btn blue" data-href="cc">افتح المحفظة</button></div></div>
   </div>
 
@@ -382,7 +382,7 @@ textarea.field{min-height:130px;resize:vertical}
 
   <div class="nfz-sec">التريلر / 03</div>
   <div class="nfz-title">شوف اللعبة.</div>
-  <video id="nfzTrailer" class="nfz-video" controls preload="none" playsinline src="trailer.mp4"></video>
+  <video id="nfzTrailer" class="nfz-video anim" controls preload="none" playsinline src="trailer.mp4"></video>
 
   <div class="nfz-sec">الأسئلة الشائعة / 04</div>
   <div class="nfz-title">أسئلة.</div>
@@ -391,7 +391,7 @@ textarea.field{min-height:130px;resize:vertical}
   <details class="nfz-faq"><summary>كيف أضيفها لشاشة الجوال؟ <span>+</span></summary><div class="a">افتح رابط اللعبة بالمتصفح، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</div></details>
   <details class="nfz-faq"><summary>تقدمي ينحفظ؟ <span>+</span></summary><div class="a">إي، إذا سجّلت دخول (قوقل / إيميل / بصمة الوجه) تقدمك ينحفظ في حسابك.</div></details>
   <details class="nfz-faq"><summary>كيف أصير مجرّب لمعرض المشاكل؟ <span>+</span></summary><div class="a">من السلايدر فوق اضغط «سجّل إنك بتجرب اللعبة»، وإذا قبلناك تقدر تلعبها وتبلّغنا عن المشاكل.</div></details>
-  <details class="nfz-faq"><summary>كيف أرجع للقائمة القديمة؟ <span>+</span></summary><div class="a">روح «الإعدادات» ← «قوائم التطبيق» واختر القائمة القديمة.</div></details>
+  <details class="nfz-faq"><summary>كيف أبلّغ عن مشكلة أو أقترح؟ <span>+</span></summary><div class="a">من زر القائمة ☰ فوق تلقى: الاقتراحات، المشاكل، الاستفسار، والسواليف. اكتب اللي تبيه والمطوّر يقرأه.</div></details>
 
   <div class="nfz-rooms">
     <div class="nfz-room" data-go="talk">💬 السواليف</div>
@@ -590,14 +590,6 @@ textarea.field{min-height:130px;resize:vertical}
     <input type="file" id="bgFile" accept="image/*" class="hidden">
   </div>
   <div class="set">
-    <h3>📱 قوائم التطبيق</h3>
-    <div class="opts" id="layoutOpts">
-      <button class="opt" data-ly="classic"><span class="sw" style="background:linear-gradient(135deg,#151518,#26262c)"></span>القائمة القديمة</button>
-      <button class="opt" data-ly="nfz"><span class="sw" style="background:linear-gradient(135deg,#1a1710,#c9a24b)"></span>القائمة الجديدة</button>
-    </div>
-    <div class="hint" style="margin-top:8px">اختر شكل الصفحة الرئيسية. تقدر ترجع للقديمة أي وقت.</div>
-  </div>
-  <div class="set">
     <h3>👑 التاج — توثيق المطوّر</h3>
     <div id="tagBox"></div>
     <div class="hint" style="margin-top:8px">إذا فعّلت التاج، كل رد منك يطلع بشعار ذهبي يعرف الناس إنك المطوّر الحقيقي. اللي ما عنده التاج كلامه عادي.</div>
@@ -727,8 +719,15 @@ html[data-layout="nfz"] .nav{display:none}
 html[data-layout="nfz"] .top{position:sticky;top:0;z-index:60;background:var(--bg)}
 html[data-layout="nfz"] main{padding-bottom:40px}
 .drawer-bk{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:var(--card);z-index:201;padding:20px;overflow:auto;box-shadow:-10px 0 34px rgba(0,0,0,.45)}
-.drawer.hidden,.drawer-bk.hidden{display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:320px;background:var(--card);z-index:201;padding:20px;overflow:auto;box-shadow:-10px 0 34px rgba(0,0,0,.45);transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.33,1,.68,1),visibility .32s}
+.drawer.open{transform:translateX(0);visibility:visible}
+.drawer-bk{opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer-bk.open{opacity:1;pointer-events:auto}
+.drawer button{opacity:0;transform:translateX(16px)}
+.drawer.open button{opacity:1;transform:none;transition:opacity .3s ease,transform .3s ease}
+.drawer.open button:nth-child(2){transition-delay:.04s}.drawer.open button:nth-child(3){transition-delay:.08s}.drawer.open button:nth-child(4){transition-delay:.12s}.drawer.open button:nth-child(5){transition-delay:.15s}.drawer.open button:nth-child(6){transition-delay:.18s}.drawer.open button:nth-child(7){transition-delay:.2s}.drawer.open button:nth-child(8){transition-delay:.22s}.drawer.open button:nth-child(9){transition-delay:.24s}.drawer.open button:nth-child(10){transition-delay:.26s}.drawer.open button:nth-child(11){transition-delay:.28s}.drawer.open button:nth-child(12){transition-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#p-nfz .anim{animation:fadeUp .55s both}
 .drawer-h{font-weight:900;font-size:20px;margin-bottom:12px;color:#c9a24b}
 .drawer button{display:block;width:100%;text-align:right;background:none;border:none;border-bottom:1px solid var(--line);color:var(--t);padding:14px 2px;font-size:16px;cursor:pointer}
 .drawer button:active{opacity:.6}
@@ -853,7 +852,7 @@ function markGameUpdates(){
   Array.prototype.forEach.call(all,function(b){
     var key=gameKeyOf(b); if(!key) return;
     if(needsUpd(key) && !b.dataset.updBusy){ if(!b.dataset.origText) b.dataset.origText=b.textContent; b.textContent="تحديث ⟳"; b.classList.add("upd"); }
-    else if(!needsUpd(key)){ b.classList.remove("upd"); }
+    else if(!needsUpd(key) && !b.dataset.updBusy){ b.classList.remove("upd"); if(!b.hasAttribute("data-tester") && b.dataset.origText){ b.textContent=b.dataset.origText; } }
   });
 }
 function startUpdIfNeeded(btn,key){
@@ -866,7 +865,7 @@ function startUpdIfNeeded(btn,key){
   var f=wrap.querySelector("i"), p=0;
   var iv=setInterval(function(){ p+=Math.random()*14+5; if(p>=100)p=100; f.style.width=p+"%";
     if(p>=100){ clearInterval(iv); try{ localStorage.setItem("rpmx_gv_"+key,GUPD[key]) }catch(e){}
-      setTimeout(function(){ wrap.remove(); btn.classList.remove("upd"); btn.textContent=btn.dataset.origText||"العب الآن ▸"; btn.style.display=""; btn.dataset.updBusy=""; toast("تم تحديث اللعبة ✓ اضغط العب الآن"); },300); } },130);
+      setTimeout(function(){ wrap.remove(); btn.classList.remove("upd"); btn.textContent=btn.dataset.origText||"العب الآن ▸"; btn.style.display=""; btn.dataset.updBusy=""; if(typeof markGameUpdates==="function") markGameUpdates(); if(typeof updateTesterCard==="function") updateTesterCard(); toast("تم تحديث اللعبة ✓ اضغط العب الآن"); },300); } },130);
   return true;
 }
 function showUpdGate(){
@@ -891,11 +890,13 @@ function renderNfz(){
   try{ if(typeof LEAKS_NEW!=="undefined") fillStrip("nfzLeaksNow",LEAKS_NEW); }catch(e){}
   try{ if(typeof LEAKS!=="undefined") fillStrip("nfzLeaksPrev",LEAKS); }catch(e){}
   var v=document.getElementById("nfzTrailer"); if(v && !v.poster && typeof POSTER_IMG!=="undefined") v.poster=POSTER_IMG;
+  var an=$$("#p-nfz .anim"); var host=document.getElementById("p-nfz");
+  if(host){ an.forEach(function(el){ el.style.animation="none" }); void host.offsetWidth; an.forEach(function(el,i){ el.style.animation=""; el.style.animationDelay=(i*0.09)+"s"; }); }
   initSlider();
 }
 /* القائمة الجانبية (درج) */
-function openDrawer(){ var d=document.getElementById("drawer"), b=document.getElementById("drawerBk"); if(d){ d.classList.remove("hidden") } if(b){ b.classList.remove("hidden") } }
-function closeDrawer(){ var d=document.getElementById("drawer"), b=document.getElementById("drawerBk"); if(d){ d.classList.add("hidden") } if(b){ b.classList.add("hidden") } }
+function openDrawer(){ var d=document.getElementById("drawer"), b=document.getElementById("drawerBk"); if(d){ d.classList.add("open") } if(b){ b.classList.add("open") } }
+function closeDrawer(){ var d=document.getElementById("drawer"), b=document.getElementById("drawerBk"); if(d){ d.classList.remove("open") } if(b){ b.classList.remove("open") } }
 (function(){ var btn=document.getElementById("drawerBtn"); if(btn) btn.onclick=openDrawer;
   var bk=document.getElementById("drawerBk"); if(bk) bk.onclick=closeDrawer;
   var dr=document.getElementById("drawer"); if(dr) dr.addEventListener("click",function(e){ if(e.target.closest("[data-go]")) closeDrawer(); });
@@ -1588,7 +1589,7 @@ function drawTag(){
 }
 
 /* ===== قوائم التطبيق (تبديل الشكل) ===== */
-function curLayout(){ try{ return localStorage.getItem("rpmx_layout")||"nfz" }catch(e){ return "nfz" } }
+function curLayout(){ return "nfz"; }
 function drawLayoutOpts(){ var k=curLayout(); $$("#layoutOpts .opt").forEach(function(b){ b.classList.toggle("on",b.dataset.ly===k) }); }
 function applyLayout(){ document.documentElement.setAttribute("data-layout",curLayout()); drawLayoutOpts(); }
 $$("#layoutOpts .opt").forEach(function(b){ b.onclick=function(){ try{ localStorage.setItem("rpmx_layout",b.dataset.ly) }catch(e){} applyLayout(); show("home"); toast(b.dataset.ly==="nfz"?"تم التبديل للقائمة الجديدة":"رجعنا للقائمة القديمة"); } });
