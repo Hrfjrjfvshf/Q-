@@ -748,8 +748,8 @@ document.addEventListener("click",function(e){
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="2";
-var GUPD={rpmx:"1",mg:"1",wallet:"1"};
-try{ Object.keys(GUPD).forEach(function(k){ if(localStorage.getItem("rpmx_gv_"+k)===null) localStorage.setItem("rpmx_gv_"+k,GUPD[k]); }); }catch(e){}
+var GUPD={rpmx:"2",mg:"1",wallet:"1"};
+try{ Object.keys(GUPD).forEach(function(k){ if(k!=="rpmx" && localStorage.getItem("rpmx_gv_"+k)===null) localStorage.setItem("rpmx_gv_"+k,GUPD[k]); }); }catch(e){}
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":null)); }
 function markGameUpdates(){
