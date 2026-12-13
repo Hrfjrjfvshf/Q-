@@ -185,7 +185,7 @@ textarea.field{min-height:130px;resize:vertical}
 .chip{flex:none;padding:6px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--m)}
 .chip.on{background:var(--y);color:#111;border-color:var(--yt)}
 .kt{font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px}
-.kt.s{background:#3a3208;color:var(--yt)}.kt.p{background:#3b0d0d;color:#fca5a5}.kt.q{background:#0c2a4a;color:#93c5fd}.kt.t{background:#06321f;color:#6ee7b7}.kt.mg{background:#3a1b06;color:#fdba74}
+.kt.s{background:#3a3208;color:var(--yt)}.kt.p{background:#3b0d0d;color:#fca5a5}.kt.q{background:#0c2a4a;color:#93c5fd}.kt.t{background:#06321f;color:#6ee7b7}.kt.mg{background:#3a1b06;color:#fdba74}.kt.g{background:#2a1245;color:#c4b5fd}
 /* المحفظة */
 .wcard{position:relative;overflow:hidden;border-radius:22px;padding:20px;background:linear-gradient(135deg,#ff8a00,#e52e71);box-shadow:0 10px 30px #e52e7144;margin-bottom:14px}
 .wcard::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff22;left:-50px;top:-60px}
@@ -282,7 +282,7 @@ textarea.field{min-height:130px;resize:vertical}
   <button data-go="suggest">✏️ الاقتراحات</button>
   <button data-go="problems">⚠️ المشاكل</button>
   <button data-go="ask">❓ الاستفسار</button>
-  <button data-go="testers">🧪 المجربين</button>
+  <button data-go="ideas">💡 أفكار ألعاب</button>
   <button data-go="news">📰 الأخبار</button>
   <button data-go="leaks">🖼️ التسريبات</button>
   <button data-go="apps">💰 المحفظة</button>
@@ -328,11 +328,10 @@ textarea.field{min-height:130px;resize:vertical}
       <div class="nfz-slide">
         <div class="nfz-banner mg">
           <div class="nfz-ov">
-            <span class="nfz-badge" style="background:#2563eb">تجربة</span>
-            <h2>معرض المشاكل — ندوّر مجرّبين</h2>
-            <p>سجّل إنك بتجرب اللعبة، وإذا قبلناك تلعبها.</p>
-            <button class="btn" data-tester>سجّل إنك بتجرب اللعبة</button>
-            <div id="mgReason" class="mg-reason hidden"></div>
+            <span class="nfz-badge" style="background:#2563eb">لعبة</span>
+            <h2>معرض المشاكل — متاحة للجميع</h2>
+            <p>قصة معرض السيارات، العبها الحين مباشرة من جوالك.</p>
+            <button class="btn" data-tester>العب الآن ▸</button>
           </div>
         </div>
       </div>
@@ -514,7 +513,7 @@ textarea.field{min-height:130px;resize:vertical}
       <button class="more" id="refresh">تحديث ↻</button>
     </div>
     <div id="localNote" class="note hidden">الاقتراحات تنحفظ في جوالك هذا تلقائيًا كل ما فتحت الموقع.</div>
-    <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="s">الاقتراحات</button><button class="chip" data-f="p">المشاكل</button><button class="chip" data-f="q">الاستفسارات</button><button class="chip" data-f="t">المجربين</button><button class="chip" data-f="mg">معرض المشاكل</button></div>
+    <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="s">الاقتراحات</button><button class="chip" data-f="p">المشاكل</button><button class="chip" data-f="q">الاستفسارات</button><button class="chip" data-f="g">أفكار ألعاب</button><button class="chip" data-f="mg">معرض المشاكل</button></div>
     <div id="list"></div>
     <div class="row"><button class="btn ghost" id="lockBtn">قفل الرسايل</button></div>
   </div>
@@ -772,7 +771,7 @@ html[data-layout="nfz"] main{padding-bottom:40px}
   <button data-go="suggest"><span class="dot hidden" id="navDot"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 5v2h10V8zm0 4v2h7v-2z"/></svg>الاقتراحات</button>
   <button data-go="problems"><span class="dot hidden" id="navDotP"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM11 9h2v5h-2zm0 7h2v2h-2z"/></svg>المشاكل</button>
   <button data-go="ask"><span class="dot hidden" id="navDotQ"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1 14v2h2v-2zm1-10a4 4 0 0 0-4 4h2a2 2 0 1 1 3 1.7c-1.2.7-2 1.6-2 3.3h2c0-1 .4-1.4 1.1-1.9A4 4 0 0 0 12 6z"/></svg>الاستفسار</button>
-  <button data-go="testers"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h8v-3c0-1 .4-1.9 1-2.6-.3 0-.6-.4-1-.4zm8 0c-.3 0-.7 0-1 .1 1 .7 1.6 1.6 1.6 2.9v3H24v-3c0-2.7-5.3-4-8-4z"/></svg>المجربين</button>
+  <button data-go="ideas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>أفكار ألعاب</button>
   <button data-go="vote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v6h2v-6zm4-4h-2v10h2V7zm4 7h-2v3h2v-3zM4 20h16v2H4z"/></svg>التصويت</button>
   <button data-go="talk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>السواليف</button>
   <button data-go="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>الإعدادات</button>
@@ -800,7 +799,8 @@ var KIND="s";
 var KT={
   s:{bub:"هلا والله! اكتب اقتراحك للعبة، وتقدر ترفق صور، وبعدين اضغط «إرسال» فوق. اقتراحك يوصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب اقتراحك هنا...",sent:"وصل اقتراحك!",another:"اقتراح ثاني",empty:"اكتب اقتراحك أول"},
   p:{bub:"عندك مشكلة في اللعبة؟ اكتبها بالتفصيل (وش صار ومتى)، وأرفق صورة للشاشة إذا تقدر، وبعدين اضغط «إرسال» فوق. توصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب مشكلتك هنا...",sent:"وصلت مشكلتك!",another:"مشكلة ثانية",empty:"اكتب مشكلتك أول"},
-  q:{bub:"عندك سؤال أو استفسار عن اللعبة؟ اكتبه هنا واضغط «إرسال» فوق. يوصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب استفسارك هنا...",sent:"وصل استفسارك!",another:"استفسار ثاني",empty:"اكتب استفسارك أول"}
+  q:{bub:"عندك سؤال أو استفسار عن اللعبة؟ اكتبه هنا واضغط «إرسال» فوق. يوصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب استفسارك هنا...",sent:"وصل استفسارك!",another:"استفسار ثاني",empty:"اكتب استفسارك أول"},
+  g:{bub:"عندك فكرة لعبة جديدة؟ اكتبها هنا بالتفصيل وتقدر ترفق صور، وبعدين اضغط «إرسال» فوق. فكرتك توصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب فكرة اللعبة هنا...",sent:"وصلت فكرتك!",another:"فكرة ثانية",empty:"اكتب فكرتك أول"}
 };
 function setKind(k){ KIND=k; var x=KT[k]; $("#kBub").textContent=x.bub; $("#sText").placeholder=x.ph; $("#kSent").textContent=x.sent; $("#another").textContent=x.another; }
 function openWallet(){
@@ -815,7 +815,7 @@ function show(p){
   $("#walletApp").classList.add("hidden");
   if(p==="inbox"){ show("suggest"); setTimeout(function(){ if(sessionStorage.getItem("rpmx_ok")==="1") openInbox(); else askCode() },0); return; }
   var navKey=p;
-  if(p==="problems"){ setKind("p"); p="suggest"; } else if(p==="ask"){ setKind("q"); p="suggest"; } else if(p==="suggest") setKind("s");
+  if(p==="problems"){ setKind("p"); p="suggest"; } else if(p==="ask"){ setKind("q"); p="suggest"; } else if(p==="ideas"){ setKind("g"); p="suggest"; } else if(p==="suggest") setKind("s");
   if(p==="nfz") navKey="home";
   if(PAGES.indexOf(p)<0){ p="home"; navKey="home"; }
   if(p==="home" && curLayout()==="nfz") p="nfz";
@@ -839,7 +839,7 @@ document.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
   var pb=e.target.closest("[data-play]"); if(pb){ if(startUpdIfNeeded(pb,"rpmx")) return; location.href=GAME_URL; return; }
   var hb=e.target.closest("[data-href]"); if(hb){ if(startUpdIfNeeded(hb,"wallet")) return; openWallet(); return; }
-  var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; if(localStorage.getItem("rpmx_tester_ok")==="1") location.href=GAME2_URL; else openTester(); return; }
+  var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; location.href=GAME2_URL; return; }
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="2";
@@ -984,18 +984,11 @@ function submitTester(name,email,contact,msg,via){
 
 /* ===== تحديث بطاقة معرض المشاكل ===== */
 function updateTesterCard(){
-  var ok=localStorage.getItem("rpmx_tester_ok")==="1";
-  var rej=localStorage.getItem("rpmx_tester_rej")==="1";
   $$("[data-tester]").forEach(function(b){
-    if(ok) b.textContent="العب الآن \u25B8";
-    else if(rej) b.textContent="قدّم تجربة";
-    else b.textContent="سجّل إنك بتجرب اللعبة";
-    var card=b.closest(".gcard"); if(card){ var badge=card.querySelector(".badge"); if(badge) badge.textContent= ok?"تقدر تلعبها":(rej?"مرفوض":"تجريبي"); }
+    if(!b.dataset.updBusy && !b.classList.contains("upd")) b.textContent="العب الآن";
+    var card=b.closest(".gcard"); if(card){ var badge=card.querySelector(".badge"); if(badge) badge.textContent="جديد"; }
   });
-  var rz=$("#mgReason");
-  if(rz){ var reason=""; try{ reason=localStorage.getItem("rpmx_tester_rej_reason")||"" }catch(e){}
-    if(ok||!rej) rz.classList.add("hidden");
-    else { rz.textContent="سبب الرفض: "+(reason||"ما تم ذكر سبب"); rz.classList.remove("hidden"); } }
+  var rz=$("#mgReason"); if(rz) rz.classList.add("hidden");
 }
 
 /* ===== صفحة المجربين (للمطوّر) ===== */
@@ -1330,7 +1323,7 @@ $("#file").onchange=function(){
     .catch(function(){ toast("ما قدرت أفتح الصورة",1) });
 };
 var sending=false;
-var KINDLBL={s:"اقتراح",p:"مشكلة",q:"استفسار"};
+var KINDLBL={s:"اقتراح",p:"مشكلة",q:"استفسار",g:"فكرة لعبة"};
 function doSend(){
   var text=$("#sText").value.trim();
   var last=+localStorage.getItem("rpmx_last")||0;
@@ -1351,7 +1344,7 @@ $("#sendBtn").onclick=function(){
   if($("#compose").classList.contains("hidden")){ showCompose(); return; }
   var text=$("#sText").value.trim();
   if(!text && !pics.length){ toast(KT[KIND].empty,1); $("#sText").focus(); return; }
-  chooseGame("rpmx", KINDLBL[KIND]||"رسالة", doSend);
+  doSend();
 };
 /* نافذة اختيار اللعبة */
 var _gmRoom=null, _gmCorrect=null;
@@ -1382,7 +1375,7 @@ function openInbox(){
   $("#compose").classList.add("hidden"); $("#sent").classList.add("hidden"); $("#mine").classList.add("hidden"); $("#inbox").classList.remove("hidden");
   $("#inboxBtn").classList.remove("ghost"); $("#sendBtn").classList.add("ghost");
   $("#localNote").classList.toggle("hidden",MODE==="db");
-  FILTER=(KIND==="p"||KIND==="q")?KIND:"s";
+  FILTER=(KIND==="p"||KIND==="q"||KIND==="g")?KIND:"s";
   $$("#chips .chip").forEach(function(x){ x.classList.toggle("on", x.dataset.f===FILTER) });
   loadList();
 }
@@ -1423,10 +1416,10 @@ function repsHtml(box,reps){
 function msgCard(m,dev){
   var d=document.createElement("div"); d.className="msg";
   d.innerHTML='<div class="h"><b></b><span></span></div><p></p><div class="ims"></div><div class="reps"></div>';
-  var isP=m.kind==="p", isQ=m.kind==="q", isT=m.kind==="t", isMg=m.kind==="mg";
-  d.querySelector("b").textContent=dev?(m.name||"زائر"):(isP?"مشكلتك":(isQ?"استفسارك":(isT?"طلبك":(isMg?"بلاغك":"اقتراحك"))));
+  var isP=m.kind==="p", isQ=m.kind==="q", isT=m.kind==="t", isMg=m.kind==="mg", isG=m.kind==="g";
+  d.querySelector("b").textContent=dev?(m.name||"زائر"):(isP?"مشكلتك":(isQ?"استفسارك":(isG?"فكرتك":(isT?"طلبك":(isMg?"بلاغك":"اقتراحك")))));
   var tm=d.querySelector(".h span"); tm.textContent=fmt(m.t);
-  if(dev){ var kt=document.createElement("span"); kt.className="kt "+(isP?"p":(isQ?"q":(isT?"t":(isMg?"mg":"s")))); kt.textContent=isP?"مشكلة":(isQ?"استفسار":(isT?"مجرّب":(isMg?"معرض المشاكل":"اقتراح"))); d.querySelector(".h").insertBefore(kt,tm) }
+  if(dev){ var kt=document.createElement("span"); kt.className="kt "+(isP?"p":(isQ?"q":(isG?"g":(isT?"t":(isMg?"mg":"s"))))); kt.textContent=isP?"مشكلة":(isQ?"استفسار":(isG?"فكرة لعبة":(isT?"مجرّب":(isMg?"معرض المشاكل":"اقتراح")))); d.querySelector(".h").insertBefore(kt,tm) }
   d.querySelector("p").textContent=m.text||"";
   var imgs=(Array.isArray(m.imgs)?m.imgs:[]).filter(Boolean);
   imgs.forEach(function(src,i){ var im=document.createElement("img"); im.src=src; im.alt=""; im.onclick=function(){ openLB(imgs,i) }; d.querySelector(".ims").appendChild(im) });
