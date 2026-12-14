@@ -434,6 +434,15 @@ textarea.field{min-height:130px;resize:vertical}
 <section id="p-news" class="page hidden">
   <h2>الأخبار</h2>
   <div class="news">
+    <div class="bd" style="background:linear-gradient(135deg,rgba(255,215,0,.16),transparent 70%)">
+      <span class="tg" style="background:#b8860b">المحفظة</span>
+      <h3>🏦 تحديث المحفظة — صار تدفع لـ«معرض المشاكل»</h3>
+      <p>نزّلنا تحديث جديد للمحفظة: صار تقدر تدفع للعبة «معرض المشاكل» من رصيد المحفظة، مثل RPMX بالضبط.</p>
+      <p>ضفنا قائمة «معرض المشاكل» جوّا المحفظة — تفتح فيها حساب باسمك اللي داخل اللعبة، وتشتري أغراض ومميزات معرض المشاكل برصيدك بدل الفلوس.</p>
+      <p>حدّث المحفظة الحين من الصفحة الرئيسية وجرّبها 👍</p>
+    </div>
+  </div>
+  <div class="news">
     <div class="bd" style="background:linear-gradient(135deg,rgba(225,6,0,.18),transparent 70%)">
       <span class="tg" style="background:#e10600">عاجل</span>
       <h3>🚀 التحديث الكبرى قربت!</h3>
@@ -794,7 +803,7 @@ DB_URL = (DB_URL||"").trim().replace(/\/+$/,"");
 
 /* ===== التنقل ===== */
 var PAGES = ["home","nfz","games","apps","leaks","news","suggest","testers","vote","talk","settings"];
-var NEWS_ID="bigupdate-2026-12-04";
+var NEWS_ID="wallet-mg-2026-12-14";
 var KIND="s";
 var KT={
   s:{bub:"هلا والله! اكتب اقتراحك للعبة، وتقدر ترفق صور، وبعدين اضغط «إرسال» فوق. اقتراحك يوصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب اقتراحك هنا...",sent:"وصل اقتراحك!",another:"اقتراح ثاني",empty:"اكتب اقتراحك أول"},
@@ -843,8 +852,8 @@ document.addEventListener("click",function(e){
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="2";
-var GUPD={rpmx:"2",mg:"1",wallet:"1"};
-try{ Object.keys(GUPD).forEach(function(k){ if(k!=="rpmx" && localStorage.getItem("rpmx_gv_"+k)===null) localStorage.setItem("rpmx_gv_"+k,GUPD[k]); }); }catch(e){}
+var GUPD={rpmx:"2",mg:"1",wallet:"2"};
+try{ Object.keys(GUPD).forEach(function(k){ if(k==="mg" && localStorage.getItem("rpmx_gv_"+k)===null) localStorage.setItem("rpmx_gv_"+k,GUPD[k]); }); }catch(e){}
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":null)); }
 function markGameUpdates(){
