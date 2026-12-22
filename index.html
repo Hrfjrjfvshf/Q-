@@ -556,7 +556,7 @@ textarea.field{min-height:130px;resize:vertical}
   <h2>التصويت</h2>
   <div class="vcard">
     <div class="vtag">تصويت</div>
-    <h3 id="vq">تبون سيارة راف فور (RAV4) 2025؟</h3>
+    <h3 id="vq">تبون نسوي تجمّع في لعبة RPMX ونسوي سيرفر نلعب فيه؟</h3>
     <div class="vrow"><button class="vbtn yes" id="vYes">✅ نعم</button><button class="vbtn no" id="vNo">❌ لا</button></div>
     <div class="vbars" id="vBars"></div>
     <div class="hint" id="vTot" style="text-align:center;margin-top:8px"></div>
@@ -1100,7 +1100,7 @@ if($("#meGBtn")) $("#meGBtn").onclick=function(){ googleSignIn(function(info){ i
 drawMe();
 
 /* ===== التصويت ===== */
-var POLL="rafor2025";
+var POLL="server2026";
 function myVote(){ try{ return localStorage.getItem("rpmx_vote_"+POLL) }catch(e){ return null } }
 function renderVote(y,n){
   var tot=y+n, py=tot?Math.round(y*100/tot):0, pn=tot?100-py:0;
