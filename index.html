@@ -434,6 +434,11 @@ textarea.field{min-height:130px;resize:vertical}
 <section id="p-news" class="page hidden">
   <h2>الأخبار</h2>
   <div class="news">
+    <div class="bd">
+      <p>السلام عليكم، نعتذر منكم بشأن تقفيل اللعبة لتحديثات جاية، وراح يستمر هذا الشي كل ما راح يتم تطوير تحديثات جديدة، وفي المستقبل راح نفتح لكم اللعبة وتلعبون من جديد.</p>
+    </div>
+  </div>
+  <div class="news">
     <div class="bd" style="background:linear-gradient(135deg,rgba(255,215,0,.16),transparent 70%)">
       <span class="tg" style="background:#b8860b">المحفظة</span>
       <h3>🏦 تحديث المحفظة — صار تدفع لـ«معرض المشاكل»</h3>
@@ -520,6 +525,7 @@ textarea.field{min-height:130px;resize:vertical}
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 12px">
       <h2 style="margin:0">الرسايل</h2>
       <button class="more" id="refresh">تحديث ↻</button>
+      <button class="more" id="copyMsgs">📋 نسخ الكل</button>
     </div>
     <div id="localNote" class="note hidden">الاقتراحات تنحفظ في جوالك هذا تلقائيًا كل ما فتحت الموقع.</div>
     <div class="chips" id="chips"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="s">الاقتراحات</button><button class="chip" data-f="p">المشاكل</button><button class="chip" data-f="q">الاستفسارات</button><button class="chip" data-f="g">أفكار ألعاب</button><button class="chip" data-f="mg">معرض المشاكل</button></div>
@@ -767,7 +773,7 @@ html[data-layout="nfz"] main{padding-bottom:40px}
 <div id="updGate" style="display:none">
   <div class="ic">🚀</div>
   <h2>تحديث التطبيق</h2>
-  <p id="updMsg">صدر تحديث جديد للتطبيق. لازم تحدّث عشان تكمل.</p>
+  <p id="updMsg">صدر تحديث جديد للتطبيق، وفيه تصويت جديد. لازم تحدّث عشان تكمل.</p>
   <button class="btn" id="updBtn" style="min-width:170px">حدّث الآن</button>
   <div class="track" id="updTrack"><div class="fill" id="updFill"></div></div>
 </div>
@@ -803,7 +809,7 @@ DB_URL = (DB_URL||"").trim().replace(/\/+$/,"");
 
 /* ===== التنقل ===== */
 var PAGES = ["home","nfz","games","apps","leaks","news","suggest","testers","vote","talk","settings"];
-var NEWS_ID="wallet-mg-2026-12-14";
+var NEWS_ID="lock-2026-12-24";
 var KIND="s";
 var KT={
   s:{bub:"هلا والله! اكتب اقتراحك للعبة، وتقدر ترفق صور، وبعدين اضغط «إرسال» فوق. اقتراحك يوصلني أنا بس، وإذا رديت عليك يطلع ردي تحت.",ph:"اكتب اقتراحك هنا...",sent:"وصل اقتراحك!",another:"اقتراح ثاني",empty:"اكتب اقتراحك أول"},
@@ -851,8 +857,8 @@ document.addEventListener("click",function(e){
   var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; location.href=GAME2_URL; return; }
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
-var APP_BUILD="2";
-var GUPD={rpmx:"2",mg:"2",wallet:"2"};
+var APP_BUILD="3";
+var GUPD={rpmx:"3",mg:"3",wallet:"3"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":null)); }
 function markGameUpdates(){
@@ -1332,6 +1338,41 @@ $("#file").onchange=function(){
 };
 var sending=false;
 var KINDLBL={s:"اقتراح",p:"مشكلة",q:"استفسار",g:"فكرة لعبة"};
+/* ===== الرد التلقائي ===== */
+function autoReplyText(m){
+  var t=(m.text||""), k=m.kind;
+  if(k==="p"){
+    if(/ما\s*ت?فتح|مو\s*تفتح|مب\s*تفتح|ما\s*يفتح|تحمّل|تحميل|بطيء|بطيئة|يعلّق|يعلق|يهنّق|يهنق|يقف|لاق|lag/i.test(t))
+      return "شكراً لتبليغك 🙏 جرّب تقفل الصفحة وتفتحها من جديد وتأكد إنك على آخر تحديث. إذا المشكلة باقية أرسل تفاصيل أكثر ونحلّها لك بأسرع وقت.";
+    return "شكراً لتبليغك عن المشكلة 🙏 سجّلناها وبنشتغل على حلّها. لو ترسل تفاصيل أكثر (وش صار بالضبط ومتى) يساعدنا نحلّها أسرع.";
+  }
+  if(k==="q") return "شكراً على استفسارك 🙏 بنرد عليك بأقرب وقت، وتابع «الأخبار» داخل الموقع لأي جديد.";
+  if(k==="g") return "فكرة حلوة 🎮 وصلتنا وبنفكّر فيها، وإذا كانت مناسبة بتشوفها بتحديث جاي. شكراً لك!";
+  return "شكراً على اقتراحك 👍 وصلنا وبنطّلع عليه، وإذا كان حلو بنضيفه بالتحديثات الجاية.";
+}
+function autoReply(m){
+  if(MODE!=="db") return Promise.resolve();
+  var r={text:autoReplyText(m),t:{".sv":"timestamp"},auto:1};
+  return fb("threads/"+m.uid+"/"+m.sid+"/replies",{method:"POST",body:JSON.stringify(r)}).catch(function(){});
+}
+/* ===== نسخ كل الرسايل ===== */
+var LAST_SHOWN=[];
+function copyAllMsgs(){
+  var a=LAST_SHOWN||[]; if(!a.length){ toast("ما فيه رسايل أنسخها",1); return; }
+  var L={s:"اقتراح",p:"مشكلة",q:"استفسار",g:"فكرة لعبة",t:"مجرّب",mg:"معرض المشاكل"};
+  var out="رسايل RPMX ("+a.length+"):\n\n";
+  a.forEach(function(m,i){
+    out+=(i+1)+") ["+(L[m.kind||"s"]||"اقتراح")+"] "+(m.name||"زائر")+" — "+fmt(m.t)+"\n"+(m.text||"(بدون نص)")+"\n";
+    var reps=Object.keys(m.replies||{}).map(function(k){ return (m.replies[k].text||"") }).filter(Boolean);
+    out+=(reps.length?("الردود: "+reps.join(" | ")):"(بدون رد)")+"\n——————\n";
+  });
+  var done=function(){ toast("نُسخت الرسايل ✓ الصقها في شات كلود"); };
+  function fb2(){ var ta=document.createElement("textarea"); ta.value=out; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select(); try{ document.execCommand("copy") }catch(e){} ta.remove(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(out).then(done).catch(function(){ fb2(); done(); }); }
+  else { fb2(); done(); }
+}
+if($("#copyMsgs")) $("#copyMsgs").onclick=copyAllMsgs;
+
 function doSend(){
   var text=$("#sText").value.trim();
   var last=+localStorage.getItem("rpmx_last")||0;
@@ -1339,7 +1380,7 @@ function doSend(){
   if(sending) return; sending=true;
   var btn=$("#sendBtn"), lbl=btn.lastChild.textContent; btn.style.opacity=.6; btn.lastChild.textContent=" يرسل...";
   var m={sid:newId(),uid:UID,kind:KIND,name:$("#sName").value.trim().slice(0,40),text:text.slice(0,1500),imgs:pics.slice(),t:Date.now()};
-  backend.send(m).then(function(){ return rememberMine(m) })
+  backend.send(m).then(function(){ try{ autoReply(m) }catch(e){} return rememberMine(m) })
     .then(function(){
       localStorage.setItem("rpmx_last",Date.now());
       $("#sText").value=""; pics=[]; drawThumbs();
@@ -1417,6 +1458,7 @@ function repsHtml(box,reps){
   arr(reps).sort(function(a,b){ return (a.t||0)-(b.t||0) }).forEach(function(r){
     var d=document.createElement("div"); d.className="rep"+(r.vr?" gold":""); d.innerHTML="<small></small><span></span>";
     if(r.vr){ d.querySelector("small").innerHTML='👑 مطوّر RPMX <span class="vck">موثّق ✓</span> · '+fmt(r.t); }
+    else if(r.auto){ d.querySelector("small").textContent="🤖 رد تلقائي · "+fmt(r.t); }
     else { d.querySelector("small").textContent="رد المطوّر · "+fmt(r.t); }
     d.querySelector("span").textContent=r.text||""; box.appendChild(d);
   });
@@ -1467,11 +1509,12 @@ function loadList(){
     L.innerHTML="";
     var nS=a.filter(function(m){ return (m.kind||"s")==="s" }).length, nP=a.filter(function(m){ return m.kind==="p" }).length, nQ=a.filter(function(m){ return m.kind==="q" }).length, nT=a.filter(function(m){ return m.kind==="t" }).length, nMg=a.filter(function(m){ return m.kind==="mg" }).length;
     if(FILTER!=="all") a=a.filter(function(m){ return (m.kind||"s")===FILTER });
+    LAST_SHOWN=a.slice();
     if(!a.length){ L.innerHTML='<div class="empty">ما فيه رسايل هنا للحين</div>'; return; }
     var c=document.createElement("div"); c.className="hint"; c.style.marginBottom="8px"; c.textContent="اقتراحات: "+nS+" · مشاكل: "+nP+" · استفسارات: "+nQ+" · مجرّبين: "+nT+" · معرض: "+nMg; L.appendChild(c);
     a.forEach(function(m){
       var d=msgCard(m,true);
-      if(!Object.keys(m.replies||{}).length){ var tg=document.createElement("span"); tg.className="newtag"; tg.textContent="بدون رد"; d.querySelector(".h").appendChild(tg) }
+      if(!arr(m.replies).some(function(x){ return !x.auto })){ var tg=document.createElement("span"); tg.className="newtag"; tg.textContent="بدون رد"; d.querySelector(".h").appendChild(tg) }
       var del=document.createElement("button"); del.className="del"; del.textContent="حذف"; d.querySelector(".h").appendChild(del);
       del.onclick=function(){
         if(!confirm("تحذف هذا الاقتراح؟")) return;
@@ -1496,7 +1539,7 @@ function loadList(){
 
 
 /* ===== الإعدادات: المظهر والخلفية ===== */
-var VERSION="1.8.0", VERDATE="٤ ديسمبر ٢٠٢٦";
+var VERSION="1.9.0", VERDATE="٢٤ ديسمبر ٢٠٢٦";
 $("#verNo").textContent=VERSION; $("#verDate").textContent="آخر تحديث: "+VERDATE;
 var BGS={
   none:{nm:"الأصلية",css:""},
