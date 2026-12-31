@@ -287,6 +287,7 @@ textarea.field{min-height:130px;resize:vertical}
   <button data-go="ask">❓ الاستفسار</button>
   <button data-go="ideas">💡 أفكار ألعاب</button>
   <button data-go="news">📰 الأخبار</button>
+  <button data-go="log">🕘 سجل التحديثات</button>
   <button data-go="leaks">🖼️ التسريبات</button>
   <button data-go="apps">💰 المحفظة</button>
   <button data-go="settings">⚙️ الإعدادات</button>
@@ -311,6 +312,7 @@ textarea.field{min-height:130px;resize:vertical}
     <div class="gcard"><img data-gimg="mg" alt=""><div class="in"><div class="nm">معرض المشاكل</div><button class="btn blue" data-tester>العب الآن</button></div></div>
     <div class="gcard"><img data-gimg="crash" alt=""><div class="in"><div class="nm">محاكي الحوادث</div><button class="btn blue" data-crash>العب الآن</button></div></div>
   </div>
+  <button class="logbtn" data-go="log"><span class="i">🕘</span><span class="x"><b>سجل تحديثات الألعاب</b><small>شوف وش الجديد في كل لعبة وتطبيق</small></span><span class="a">›</span></button>
 
   </section>
 
@@ -354,6 +356,7 @@ textarea.field{min-height:130px;resize:vertical}
     <div class="gcard"><img data-gimg="mg" alt=""><div class="in"><div class="nm">معرض المشاكل</div><button class="btn blue" data-tester>العب الآن</button></div></div>
     <div class="gcard"><img data-gimg="crash" alt=""><div class="in"><div class="nm">محاكي الحوادث</div><button class="btn blue" data-crash>العب الآن</button></div></div>
   </div>
+  <button class="logbtn" data-go="log"><span class="i">🕘</span><span class="x"><b>سجل تحديثات الألعاب</b><small>شوف وش الجديد في كل لعبة وتطبيق</small></span><span class="a">›</span></button>
   <div class="nfz-subsec">التطبيقات</div>
   <div class="grid anim">
     <div class="gcard icon"><span class="badge">جديد</span><div class="riyal">⃁</div><div class="in"><div class="nm">محفظة RPMX</div><button class="btn blue" data-href="cc">افتح المحفظة</button></div></div>
@@ -427,6 +430,7 @@ textarea.field{min-height:130px;resize:vertical}
     <div class="gcard"><img data-gimg="mg" alt=""><div class="in"><div class="nm">معرض المشاكل</div><button class="btn blue" data-tester>العب الآن</button></div></div>
     <div class="gcard"><img data-gimg="crash" alt=""><div class="in"><div class="nm">محاكي الحوادث</div><button class="btn blue" data-crash>العب الآن</button></div></div>
   </div>
+  <button class="logbtn" data-go="log"><span class="i">🕘</span><span class="x"><b>سجل تحديثات الألعاب</b><small>شوف وش الجديد في كل لعبة وتطبيق</small></span><span class="a">›</span></button>
 </section>
 
 <!-- التسريبات -->
@@ -449,6 +453,9 @@ textarea.field{min-height:130px;resize:vertical}
     <div class="gcard icon"><span class="badge">جديد</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/><path d="M6 6V4h12v2"/></svg><div class="in"><div class="nm">محفظة RPMX</div><button class="btn blue" data-href="cc">افتح المحفظة</button></div></div>
   </div>
 </section>
+
+<!-- سجل التحديثات -->
+<section id="p-log" class="page hidden"><div id="logBox"></div></section>
 
 <!-- الأخبار -->
 <section id="p-news" class="page hidden">
@@ -704,6 +711,19 @@ textarea.field{min-height:130px;resize:vertical}
 #wnModal .box{max-height:86vh;max-height:86dvh;display:flex;flex-direction:column}
 #wnModal .wn{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;text-align:right;white-space:pre-line;line-height:1.9;font-size:14px;margin:10px 0 14px}
 #wnModal .wn b{color:var(--yt)}
+.logbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;color:var(--t);cursor:pointer}
+.logbtn .i,.logbtn img{width:52px;height:52px;flex:none;border-radius:13px;background:var(--card2);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px}
+.logbtn .x{flex:1;min-width:0}.logbtn b{display:block;font-size:16px}.logbtn small{display:block;color:var(--m);font-size:13px;line-height:1.6}
+.logbtn .a{color:var(--m);font-size:24px}
+.logtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logtop button{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--t);font-size:22px;line-height:1;cursor:pointer}
+.logh{font-size:28px;font-weight:900;margin:0 0 4px}
+.logv{padding:18px 0;border-bottom:1px solid var(--line)}.logv:last-child{border:0}
+.logv .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.logv .h b{font-size:17px}.logv .h span{color:var(--m);font-size:14px}
+.logv .t{white-space:pre-line;line-height:1.9;font-size:15px}
+.logv .t.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.logv .d{color:var(--m);font-size:12px;margin-top:6px}
+.logv .mo{color:#3b82f6;font-weight:800;font-size:15px;background:none;border:0;padding:4px 0;cursor:pointer}
 </style>
 <div class="modal hidden" id="wnModal"><div class="box"><h3 id="wnTitle"></h3>
 <div class="wn hidden" id="wn_rpmx">• تم إضافة خيار «العب كضيف».</div>
@@ -847,7 +867,7 @@ html[data-layout="nfz"] main{padding-bottom:40px}
 <div id="updGate" style="display:none">
   <div class="ic">🚀</div>
   <h2>تحديث التطبيق</h2>
-  <p id="updMsg">صدر تحديث جديد للتطبيق، وفيه تصويت جديد. لازم تحدّث عشان تكمل.</p>
+  <p id="updMsg">صدر تحديث جديد للتطبيق، وفيه سجل تحديثات الألعاب. لازم تحدّث عشان تكمل.</p>
   <button class="btn" id="updBtn" style="min-width:170px">حدّث الآن</button>
   <div class="track" id="updTrack"><div class="fill" id="updFill"></div></div>
 </div>
@@ -882,7 +902,7 @@ var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll
 DB_URL = (DB_URL||"").trim().replace(/\/+$/,"");
 
 /* ===== التنقل ===== */
-var PAGES = ["home","nfz","games","apps","leaks","news","suggest","testers","vote","talk","settings"];
+var PAGES = ["log","home","nfz","games","apps","leaks","news","suggest","testers","vote","talk","settings"];
 var NEWS_ID="ctrl-2026-12-30";
 var KIND="s";
 var KT={
@@ -906,6 +926,7 @@ function show(p){
   var navKey=p;
   if(p==="problems"){ setKind("p"); p="suggest"; } else if(p==="ask"){ setKind("q"); p="suggest"; } else if(p==="ideas"){ setKind("g"); p="suggest"; } else if(p==="suggest") setKind("s");
   if(p==="nfz") navKey="home";
+  if(p==="log"||p.indexOf("log-")===0){ drawLog(p.slice(4)); p="log"; navKey="log"; window.scrollTo(0,0); }
   if(PAGES.indexOf(p)<0){ p="home"; navKey="home"; }
   if(p==="home" && curLayout()==="nfz") p="nfz";
   if(p==="nfz" && curLayout()!=="nfz"){ p="home"; }
@@ -933,7 +954,7 @@ document.addEventListener("click",function(e){
   var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; location.href=GAME2_URL; return; }
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
-var APP_BUILD="3";
+var APP_BUILD="4";
 var GUPD={rpmx:"5",mg:"3",wallet:"4",tat:"1"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":(b.hasAttribute("data-tat")?"tat":null))); }
@@ -944,6 +965,56 @@ function markGameUpdates(){
     if(needsUpd(key) && !b.dataset.updBusy){ if(!b.dataset.origText) b.dataset.origText=b.textContent; b.textContent="تحديث ⟳"; b.classList.add("upd"); }
     else if(!needsUpd(key) && !b.dataset.updBusy){ b.classList.remove("upd"); if(!b.hasAttribute("data-tester") && b.dataset.origText){ b.textContent=b.dataset.origText; } }
   });
+}
+/* ===== سجل التحديثات: أي تحديث جديد ينضاف أول سطر في لعبته ===== */
+var UPDLOG=[
+ {k:"rpmx",n:"RPMX",ic:"icon",v:[
+  ["1.5","2026-12-30T19:54:06+03:00","• تم إضافة خيار «العب كضيف»."],
+  ["1.4","2026-12-26T20:49:38+03:00","• كاميرا داخل السيارة صار فيها يدين: يد تلف الدركسون، ويد تروح للقير وتعشّق، والقير نفسه يتحرك.\n• حوادث أقوى: الصدمة من قدام تدعس المقدمة، والكبوت ينثني ويرتفع.\n• كلمة سر دخول للمحفظة تحمي رصيدك.\n• أي تحديث جديد يوصل لكل اللاعبين على طول."],
+  ["1.3","2026-12-24T01:44:01+03:00","نزل تحديث للعبة."],
+  ["1.2","2026-12-04T04:41:26+03:00","التحديث الكبير 🔥\n• سيارات جديدة، وصار المجموع ٢٦ سيارة.\n• تسجيل دخول بقوقل أو ببصمة الوجه أو بالإيميل، أو العب كزائر.\n• المحفظة والمتجر: اشحن بالأكواد واشترِ داخل اللعبة.\n• وزنيات جاهزة، وتقدر تحفظ وزنيتك الخاصة.\n• التطعيس صار واقعي: رمل وطعوس أكبر وآثار كفرات وتنسيم.\n• طريق الشمال الجديد، ودعم يد البلايستيشن، ومحطات بنزين تدخلها.\n• إصلاح الكفرات اللي تنفصل في القفزات، وسيارتك المحفوظة ما عاد ترجع تاهو."]]},
+ {k:"tat",n:"تطعيس",ic:"tat",v:[
+  ["1.1","2026-12-31T03:44:30+03:00","• صفحة ثابتة: ما تتحرك ولا تكبر وأنت تلعب\n• كل سيارة بدركسونها الحقيقي: الهايلكس والربع وفورد ايفيرست والشاص، والدباب بمقوده\n• لفة دركسون طويلة مثل السيارة الحقيقية، ويرجع لحاله إذا تركته\n• البوري من نص الدركسون، وله زر لحاله\n• تلف وتدعس بنزين مع بعض بدون ما تتحرك الشاشة\n• قوائم الكراج تنسحب بالإصبع وتوصل لكل الخيارات\n• اسم جديد للفورد: فورد ايفيرست"],
+  ["1.0","2026-12-30T22:57:28+03:00","نزلت لعبة تطعيس في الموقع 🏜️"]]},
+ {k:"mg",n:"معرض المشاكل",ic:"mg",v:[
+  ["1.3","2026-12-24T01:44:01+03:00","نزل تحديث للعبة."],
+  ["1.2","2026-12-14T05:28:55+03:00","• صار تقدر تشتري أغراض ومميزات اللعبة من رصيد المحفظة."],
+  ["1.1","2026-12-13T16:37:58+03:00","• صارت اللعبة متاحة للجميع."]]},
+ {k:"crash",n:"محاكي الحوادث",ic:"crash",v:[
+  ["1.0","2026-12-28T00:13:17+03:00","نزلت لعبة محاكي الحوادث في الموقع 💥"]]},
+ {k:"wallet",n:"محفظة RPMX",ic:"💰",v:[
+  ["1.4","2026-12-26T20:49:38+03:00","• كلمة سر دخول للمحفظة: ما يدخل حسابك إلا اللي يعرفها.\n• المحفظة تعرف اسمك خلال ثانية، والاسم الوهمي ترفضه.\n• محفظة وحدة لألعابنا: نفس الأكواد تشحن RPMX ومعرض المشاكل."],
+  ["1.3","2026-12-24T01:44:01+03:00","نزل تحديث للمحفظة."],
+  ["1.2","2026-12-14T03:07:33+03:00","• صار تقدر تدفع للعبة «معرض المشاكل» من رصيد المحفظة، مثل RPMX بالضبط."]]},
+ {k:"app",n:"تطبيق الموقع",ic:"📱",v:[
+  ["2.0","2026-12-31T04:00:00+03:00","• سجل تحديثات الألعاب والتطبيقات.\n• الرد التلقائي صار يفهم رسالتك ويرد عليها."],
+  ["1.9","2026-12-24T01:44:01+03:00","• تصويت جديد: تبون نسوي تجمّع في لعبة RPMX ونسوي سيرفر نلعب فيه؟"],
+  ["1.8","2026-12-04T00:46:23+03:00","• شكل جديد للصفحة الرئيسية، وتقدر ترجع للقديم من الإعدادات.\n• روم السواليف."],
+  ["1.7","2026-12-01T05:58:46+03:00","• قسم التصويت."],
+  ["1.6","2026-12-01T04:48:34+03:00","• تسجيل الدخول بحساب قوقل."]]}
+];
+function agoAr(iso){
+  var m=Math.floor((Date.now()-new Date(iso).getTime())/60000);
+  function f(n,one,two,few,many){ return "منذ "+(n===1?one:n===2?two:n<=10?n.toLocaleString("ar-SA-u-nu-arab")+" "+few:n.toLocaleString("ar-SA-u-nu-arab")+" "+many); }
+  if(m<1) return "الآن";
+  if(m<60) return f(m,"دقيقة","دقيقتين","دقائق","دقيقة");
+  var h=Math.floor(m/60); if(h<24) return f(h,"ساعة","ساعتين","ساعات","ساعة");
+  var d=Math.floor(h/24); if(d<7) return f(d,"يوم واحد","يومين","أيام","يوم");
+  if(d<30) return f(Math.floor(d/7),"أسبوع واحد","أسبوعين","أسابيع","أسبوع");
+  if(d<365) return f(Math.floor(d/30),"شهر واحد","شهرين","أشهر","شهر");
+  return f(Math.floor(d/365),"سنة","سنتين","سنوات","سنة");
+}
+function logIcon(ic){ var src=ic==="icon"?(($("[data-icon]")||{}).src||""):(GIMG[ic]||""); return src?'<img alt="" src="'+src+'">':'<span class="i">'+ic+'</span>'; }
+function drawLog(key){
+  var box=$("#logBox"), g=UPDLOG.filter(function(x){ return x.k===key })[0];
+  if(!g){
+    box.innerHTML='<h2>سجل التحديثات</h2>'+UPDLOG.map(function(x){ return '<button class="logbtn" data-go="log-'+x.k+'">'+logIcon(x.ic)+'<span class="x"><b>'+x.n+'</b><small>آخر إصدار '+x.v[0][0]+' · '+agoAr(x.v[0][1])+'</small></span><span class="a">›</span></button>' }).join("");
+    return;
+  }
+  box.innerHTML='<div class="logtop"><button data-go="log" aria-label="رجوع">‹</button><button data-go="home" aria-label="إغلاق">✕</button></div><div class="logh">سجل تاريخ الإصدارات</div><div class="hint">'+g.n+'</div>'+g.v.map(function(v){
+    var d=""; try{ d=new Date(v[1]).toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Riyadh"}) }catch(e){}
+    return '<div class="logv"><div class="h"><b>'+v[0]+'</b><span>'+agoAr(v[1])+'</span></div><div class="t cut">'+v[2]+'</div><button class="mo hidden">المزيد</button><div class="d">'+d+'</div></div>' }).join("");
+  setTimeout(function(){ $$("#logBox .logv").forEach(function(e){ var t=e.querySelector(".t"),b=e.querySelector(".mo"); if(t.scrollHeight>t.clientHeight+3){ b.classList.remove("hidden"); b.onclick=function(){ b.textContent=t.classList.toggle("cut")?"المزيد":"أقل" } } }) },0);
 }
 /* نافذة «وش الجديد» بعد التحديث */
 function showWhatsNew(key){
@@ -1681,7 +1752,7 @@ function loadList(){
 
 
 /* ===== الإعدادات: المظهر والخلفية ===== */
-var VERSION="1.9.0", VERDATE="٢٤ ديسمبر ٢٠٢٦";
+var VERSION="2.0.0", VERDATE="٣١ ديسمبر ٢٠٢٦";
 $("#verNo").textContent=VERSION; $("#verDate").textContent="آخر تحديث: "+VERDATE;
 var BGS={
   none:{nm:"الأصلية",css:""},
