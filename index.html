@@ -707,6 +707,13 @@ textarea.field{min-height:130px;resize:vertical}
 </style>
 <div class="modal hidden" id="wnModal"><div class="box"><h3 id="wnTitle"></h3>
 <div class="wn hidden" id="wn_rpmx">• تم إضافة خيار «العب كضيف».</div>
+<div class="wn hidden" id="wn_tat">• صفحة ثابتة: ما تتحرك ولا تكبر وأنت تلعب
+• كل سيارة بدركسونها الحقيقي: الهايلكس والربع وفورد ايفيرست والشاص، والدباب بمقوده
+• لفة دركسون طويلة مثل السيارة الحقيقية، ويرجع لحاله إذا تركته
+• البوري من نص الدركسون، وله زر لحاله
+• تلف وتدعس بنزين مع بعض بدون ما تتحرك الشاشة
+• قوائم الكراج تنسحب بالإصبع وتوصل لكل الخيارات
+• اسم جديد للفورد: فورد ايفيرست</div>
 <div class="wn hidden" id="wn_wallet"><b>🔐 تمت إضافة كلمة سر دخول للمحفظة</b>
 وش فكرتها؟ اسمك في اللعبة مربوط بالمحفظة اللي فيها فلوسك. قبل، لو أحد عرف اسمك، كان يقدر يدخل المحفظة باسمك ويشتري بفلوسك. الحين صار لحسابك كلمة سر، وما يدخل حسابك إلا اللي يعرفها، يعني إنت بس.
 
@@ -921,17 +928,17 @@ document.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
   var pb=e.target.closest("[data-play]"); if(pb){ if(startUpdIfNeeded(pb,"rpmx")) return; location.href=GAME_URL; return; }
   var hb=e.target.closest("[data-href]"); if(hb){ if(startUpdIfNeeded(hb,"wallet")) return; openWallet(); return; }
-  if(e.target.closest("[data-tat]")){ location.href=GAME4_URL; return; }
+  var xb=e.target.closest("[data-tat]"); if(xb){ if(startUpdIfNeeded(xb,"tat")) return; location.href=GAME4_URL; return; }
   if(e.target.closest("[data-crash]")){ location.href=GAME3_URL; return; }
   var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; location.href=GAME2_URL; return; }
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="3";
-var GUPD={rpmx:"5",mg:"3",wallet:"4"};
+var GUPD={rpmx:"5",mg:"3",wallet:"4",tat:"1"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
-function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":null)); }
+function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":(b.hasAttribute("data-tat")?"tat":null))); }
 function markGameUpdates(){
-  var all=document.querySelectorAll("[data-play],[data-tester],[data-href]");
+  var all=document.querySelectorAll("[data-play],[data-tester],[data-href],[data-tat]");
   Array.prototype.forEach.call(all,function(b){
     var key=gameKeyOf(b); if(!key) return;
     if(needsUpd(key) && !b.dataset.updBusy){ if(!b.dataset.origText) b.dataset.origText=b.textContent; b.textContent="تحديث ⟳"; b.classList.add("upd"); }
@@ -941,10 +948,10 @@ function markGameUpdates(){
 /* نافذة «وش الجديد» بعد التحديث */
 function showWhatsNew(key){
   var b=$("#wn_"+key); if(!b) return false;
-  $("#wn_rpmx").classList.toggle("hidden",key!=="rpmx"); $("#wn_wallet").classList.toggle("hidden",key!=="wallet");
-  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":"🔥 مميزات تحديث RPMX 🔥";
+  $("#wn_rpmx").classList.toggle("hidden",key!=="rpmx"); $("#wn_wallet").classList.toggle("hidden",key!=="wallet"); $("#wn_tat").classList.toggle("hidden",key!=="tat");
+  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":key==="tat"?"🔥 تحديث تطعيس الجديد 🔥":"🔥 مميزات تحديث RPMX 🔥";
   $("#wnGo").textContent=key==="wallet"?"افتح المحفظة":"العب الآن";
-  $("#wnGo").onclick=function(){ $("#wnModal").classList.add("hidden"); if(key==="wallet") openWallet(); else location.href=GAME_URL; };
+  $("#wnGo").onclick=function(){ $("#wnModal").classList.add("hidden"); if(key==="wallet") openWallet(); else location.href=key==="tat"?GAME4_URL:GAME_URL; };
   $("#wnClose").onclick=function(){ $("#wnModal").classList.add("hidden") };
   $("#wnModal").classList.remove("hidden"); b.scrollTop=0; return true;
 }
