@@ -733,7 +733,11 @@ textarea.field{min-height:130px;resize:vertical}
 .logv .mo{color:#3b82f6;font-weight:800;font-size:15px;background:none;border:0;padding:4px 0;cursor:pointer}
 </style>
 <div class="modal hidden" id="wnModal"><div class="box"><h3 id="wnTitle"></h3>
-<div class="wn hidden" id="wn_rpmx">• تم إضافة خيار «العب كضيف».</div>
+<div class="wn hidden" id="wn_rpmx">• أزرار النمر في القير العادي (M): ١ ٢ ٣ ٤ ٥ والريوس والنيوترال، مرتبة مثل القير الحقيقي (والسيارات اللي فيها ٦ نمر يطلع لها ٦).
+• زر كلتش للكل في القير العادي، وما تقدر تعشّق إلا وانت دايسه.
+• الكلتش يرجع بشويش لما تشيل إصبعك، مثل الدعسة الحقيقية.
+• الموتر يرمي (يطفى) إذا حشرته بنمرة ما تناسب سرعتك، أو وقفت وهو معشّق بدون كلتش.
+• الريوس ما يتعشّق والسيارة ماشية</div>
 <div class="wn hidden" id="wn_crash">💥 صدمات جديدة: الحديد ينعفس شوي شوي قدامك
 🎯 كل ضربة تنعفس في مكانها
 🚙 إذا صدمت سيارة ثانية ينعفسون الثنتين
@@ -967,7 +971,7 @@ document.addEventListener("click",function(e){
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="4";
-var GUPD={rpmx:"5",mg:"3",wallet:"4",tat:"5",crash:"2"};
+var GUPD={rpmx:"6",mg:"3",wallet:"4",tat:"5",crash:"2"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":(b.hasAttribute("data-tat")?"tat":(b.hasAttribute("data-crash")?"crash":null)))); }
 function markGameUpdates(){
@@ -981,6 +985,7 @@ function markGameUpdates(){
 /* ===== سجل التحديثات: أي تحديث جديد ينضاف أول سطر في لعبته ===== */
 var UPDLOG=[
  {k:"rpmx",n:"RPMX",ic:"icon",v:[
+  ["1.6","2027-01-01T20:07:00+03:00","• أزرار النمر في القير العادي (M): ١ ٢ ٣ ٤ ٥ والريوس والنيوترال، مرتبة مثل القير الحقيقي (والسيارات اللي فيها ٦ نمر يطلع لها ٦).\n• زر كلتش للكل في القير العادي، وما تقدر تعشّق إلا وانت دايسه.\n• الكلتش يرجع بشويش لما تشيل إصبعك، مثل الدعسة الحقيقية.\n• الموتر يرمي (يطفى) إذا حشرته بنمرة ما تناسب سرعتك، أو وقفت وهو معشّق بدون كلتش.\n• الريوس ما يتعشّق والسيارة ماشية"],
   ["1.5","2026-12-30T19:54:06+03:00","• تم إضافة خيار «العب كضيف»."],
   ["1.4","2026-12-26T20:49:38+03:00","• كاميرا داخل السيارة صار فيها يدين: يد تلف الدركسون، ويد تروح للقير وتعشّق، والقير نفسه يتحرك.\n• حوادث أقوى: الصدمة من قدام تدعس المقدمة، والكبوت ينثني ويرتفع.\n• كلمة سر دخول للمحفظة تحمي رصيدك.\n• أي تحديث جديد يوصل لكل اللاعبين على طول."],
   ["1.3","2026-12-24T01:44:01+03:00","نزل تحديث للعبة."],
@@ -1038,7 +1043,7 @@ function drawLog(key){
 function showWhatsNew(key){
   var b=$("#wn_"+key); if(!b) return false;
   $("#wn_rpmx").classList.toggle("hidden",key!=="rpmx"); $("#wn_wallet").classList.toggle("hidden",key!=="wallet"); $("#wn_tat").classList.toggle("hidden",key!=="tat"); $("#wn_crash").classList.toggle("hidden",key!=="crash");
-  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":key==="crash"?"🚗💥 تحديث محاكي الحوادث":key==="tat"?"🔩 تحديث تطعيس: مطبات أقل ومساعدات قوية":"🔥 مميزات تحديث RPMX 🔥";
+  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":key==="crash"?"🚗💥 تحديث محاكي الحوادث":key==="tat"?"🔩 تحديث تطعيس: مطبات أقل ومساعدات قوية":"🔥 مميزات تحديث RPMX الجديد 🔥";
   $("#wnGo").textContent=key==="wallet"?"افتح المحفظة":"العب الآن";
   $("#wnGo").onclick=function(){ $("#wnModal").classList.add("hidden"); if(key==="wallet") openWallet(); else location.href=key==="tat"?GAME4_URL:key==="crash"?GAME3_URL:GAME_URL; };
   $("#wnClose").onclick=function(){ $("#wnModal").classList.add("hidden") };
