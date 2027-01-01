@@ -606,7 +606,7 @@ textarea.field{min-height:130px;resize:vertical}
   <h2>التصويت</h2>
   <div class="vcard">
     <div class="vtag">تصويت</div>
-    <h3 id="vq">تبون نسوي تجمّع في لعبة RPMX ونسوي سيرفر نلعب فيه؟</h3>
+    <h3 id="vq">تبونا نسوي سيرفر جديد نلعب معكم في لعبة تطعيس؟</h3>
     <div class="vrow"><button class="vbtn yes" id="vYes">✅ نعم</button><button class="vbtn no" id="vNo">❌ لا</button></div>
     <div class="vbars" id="vBars"></div>
     <div class="hint" id="vTot" style="text-align:center;margin-top:8px"></div>
@@ -883,7 +883,7 @@ html[data-layout="nfz"] main{padding-bottom:40px}
 <div id="updGate" style="display:none">
   <div class="ic">🚀</div>
   <h2>تحديث التطبيق</h2>
-  <p id="updMsg">صدر تحديث جديد للتطبيق، وفيه سجل تحديثات الألعاب. لازم تحدّث عشان تكمل.</p>
+  <p id="updMsg">صدر تحديث جديد للتطبيق، وفيه تصويت جديد. لازم تحدّث عشان تكمل.</p>
   <button class="btn" id="updBtn" style="min-width:170px">حدّث الآن</button>
   <div class="track" id="updTrack"><div class="fill" id="updFill"></div></div>
 </div>
@@ -970,7 +970,7 @@ document.addEventListener("click",function(e){
   var tb=e.target.closest("[data-tester]"); if(tb){ if(startUpdIfNeeded(tb,"mg")) return; location.href=GAME2_URL; return; }
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
-var APP_BUILD="4";
+var APP_BUILD="5";
 var GUPD={rpmx:"6",mg:"3",wallet:"4",tat:"6",crash:"2"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":(b.hasAttribute("data-tat")?"tat":(b.hasAttribute("data-crash")?"crash":null)))); }
@@ -1011,6 +1011,7 @@ var UPDLOG=[
   ["1.3","2026-12-24T01:44:01+03:00","نزل تحديث للمحفظة."],
   ["1.2","2026-12-14T03:07:33+03:00","• صار تقدر تدفع للعبة «معرض المشاكل» من رصيد المحفظة، مثل RPMX بالضبط."]]},
  {k:"app",n:"تطبيق الموقع",ic:"📱",v:[
+  ["2.1","2027-01-01T22:02:00+03:00","• تصويت جديد: تبونا نسوي سيرفر جديد نلعب معكم في لعبة تطعيس؟"],
   ["2.0","2026-12-31T04:00:00+03:00","• سجل تحديثات الألعاب والتطبيقات.\n• الرد التلقائي صار يفهم رسالتك ويرد عليها."],
   ["1.9","2026-12-24T01:44:01+03:00","• تصويت جديد: تبون نسوي تجمّع في لعبة RPMX ونسوي سيرفر نلعب فيه؟"],
   ["1.8","2026-12-04T00:46:23+03:00","• شكل جديد للصفحة الرئيسية، وتقدر ترجع للقديم من الإعدادات.\n• روم السواليف."],
@@ -1297,7 +1298,7 @@ if($("#meGBtn")) $("#meGBtn").onclick=function(){ googleSignIn(function(info){ i
 drawMe();
 
 /* ===== التصويت ===== */
-var POLL="server2026";
+var POLL="tatserver2027";
 function myVote(){ try{ return localStorage.getItem("rpmx_vote_"+POLL) }catch(e){ return null } }
 function renderVote(y,n){
   var tot=y+n, py=tot?Math.round(y*100/tot):0, pn=tot?100-py:0;
@@ -1776,7 +1777,7 @@ function loadList(){
 
 
 /* ===== الإعدادات: المظهر والخلفية ===== */
-var VERSION="2.0.0", VERDATE="٣١ ديسمبر ٢٠٢٦";
+var VERSION="2.1.0", VERDATE="١ يناير ٢٠٢٧";
 $("#verNo").textContent=VERSION; $("#verDate").textContent="آخر تحديث: "+VERDATE;
 var BGS={
   none:{nm:"الأصلية",css:""},
