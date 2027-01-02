@@ -742,13 +742,12 @@ textarea.field{min-height:130px;resize:vertical}
 • الكلتش يرجع بشويش لما تشيل إصبعك، مثل الدعسة الحقيقية.
 • الموتر يرمي (يطفى) إذا حشرته بنمرة ما تناسب سرعتك، أو وقفت وهو معشّق بدون كلتش.
 • الريوس ما يتعشّق والسيارة ماشية</div>
-<div class="wn hidden" id="wn_crash">🌤️ سماء بغيوم وشمس دافية، ونجوم بالليل
-🛣️ أسفلت جديد وخطوط على الطريق
-🏙️ عمارات أوضح تنور بالليل
-🚗 لمعة أقوى للسيارات
-⚡ تحميل أسرع
+<div class="wn hidden" id="wn_crash">🌐 سوّ غرفة وأعط خويك الكود وتصادموا
+🎥 كاميرا داخلية
+🧍 سواق بالثوب يلف الدركسون
+⚙️ إعدادات: أسهم أو دركسون، وقير أوتوماتيك أو عادي
 
-جربوها</div>
+جرّبوها</div>
 <div class="wn hidden" id="wn_tat">• دعسة كلتش إذا حطيت القير على M
 • نمر من 1 لين 5 وريوس تختارها بيدك
 • الموتر يرمي نار وطقطقة إذا حشرته بنمرة
@@ -974,7 +973,7 @@ document.addEventListener("click",function(e){
 });
 /* ===== تحديثات الألعاب وشاشة تحديث التطبيق ===== */
 var APP_BUILD="8";
-var GUPD={rpmx:"6",mg:"3",wallet:"4",tat:"6",crash:"4"};
+var GUPD={rpmx:"6",mg:"3",wallet:"4",tat:"6",crash:"5"};
 function needsUpd(key){ try{ return localStorage.getItem("rpmx_gv_"+key)!==GUPD[key] }catch(e){ return false } }
 function gameKeyOf(b){ return b.hasAttribute("data-play")?"rpmx":(b.hasAttribute("data-tester")?"mg":(b.hasAttribute("data-href")?"wallet":(b.hasAttribute("data-tat")?"tat":(b.hasAttribute("data-crash")?"crash":null)))); }
 function markGameUpdates(){
@@ -1006,6 +1005,7 @@ var UPDLOG=[
   ["1.2","2026-12-14T05:28:55+03:00","• صار تقدر تشتري أغراض ومميزات اللعبة من رصيد المحفظة."],
   ["1.1","2026-12-13T16:37:58+03:00","• صارت اللعبة متاحة للجميع."]]},
  {k:"crash",n:"محاكي الحوادث",ic:"crash",v:[
+  ["1.5","2027-01-02T22:38:00+03:00","العب مع خويك أونلاين\n🌐 سوّ غرفة وأعط خويك الكود وتصادموا\n🎥 كاميرا داخلية\n🧍 سواق بالثوب يلف الدركسون\n⚙️ إعدادات: أسهم أو دركسون، وقير أوتوماتيك أو عادي\n\nجرّبوها"],
   ["1.4","2027-01-02T18:55:00+03:00","جرافيكس جديد 🌇\n🌤️ سماء بغيوم وشمس دافية، ونجوم بالليل\n🛣️ أسفلت جديد وخطوط على الطريق\n🏙️ عمارات أوضح تنور بالليل\n🚗 لمعة أقوى للسيارات\n⚡ تحميل أسرع\n\nجربوها"],
   ["1.3","2027-01-02T00:40:00+03:00","آلة الانقلاب\n🌀 آلة تحرف سيارتك وترميها من فوق وتقلبها\n🔧 زر التصليح يرجع السيارة سليمة وما تسحب على جنب"],
   ["1.2","2027-01-01T19:16:00+03:00","💥 صدمات جديدة: الحديد ينعفس شوي شوي قدامك\n🎯 كل ضربة تنعفس في مكانها\n🚙 إذا صدمت سيارة ثانية ينعفسون الثنتين\n🔄 انقلابات واقعية والسقف ينضغط\n🏁 درفت أثبت، وقير وفرامل أقرب للحقيقة\n📱 أزرار أكبر وأقرب لأصابعك\n\nجربوه وعطونا رايكم"],
@@ -1053,7 +1053,7 @@ function drawLog(key){
 function showWhatsNew(key){
   var b=$("#wn_"+key); if(!b) return false;
   $("#wn_rpmx").classList.toggle("hidden",key!=="rpmx"); $("#wn_wallet").classList.toggle("hidden",key!=="wallet"); $("#wn_tat").classList.toggle("hidden",key!=="tat"); $("#wn_crash").classList.toggle("hidden",key!=="crash");
-  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":key==="crash"?"🌇 تحديث محاكي الحوادث: جرافيكس جديد":key==="tat"?"🕹️ تحديث تطعيس: الكلتش والنمر":"🔥 مميزات تحديث RPMX الجديد 🔥";
+  $("#wnTitle").textContent=key==="wallet"?"🔥 المميزات الجديدة في RPMX 🔥":key==="crash"?"🌐 تحديث محاكي الحوادث: العب مع خويك أونلاين":key==="tat"?"🕹️ تحديث تطعيس: الكلتش والنمر":"🔥 مميزات تحديث RPMX الجديد 🔥";
   $("#wnGo").textContent=key==="wallet"?"افتح المحفظة":"العب الآن";
   $("#wnGo").onclick=function(){ $("#wnModal").classList.add("hidden"); if(key==="wallet") openWallet(); else location.href=key==="tat"?GAME4_URL:key==="crash"?GAME3_URL:GAME_URL; };
   $("#wnClose").onclick=function(){ $("#wnModal").classList.add("hidden") };
